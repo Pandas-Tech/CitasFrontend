@@ -1,0 +1,209 @@
+/* Login compacto de Dary Nails: una sola fotografía y sin galería extensa. */
+.login-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  min-height: 100svh;
+  width: 100%;
+}
+
+.login-form-panel {
+  min-width: 0;
+  min-height: 100svh;
+  background: radial-gradient(circle at 8% 9%, #ffe7f044, transparent 38%), #fffaf8;
+  padding: 20px clamp(24px, 4vw, 70px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-form-content {
+  max-width: 440px;
+  width: 100%;
+  margin: auto;
+  padding: 10px 0;
+}
+
+.brand-lockup {
+  display: grid;
+  justify-items: center;
+  margin-bottom: 14px;
+}
+
+.brand-logo {
+  width: clamp(104px, 17vh, 148px);
+  height: clamp(104px, 17vh, 148px);
+  object-fit: contain;
+  filter: drop-shadow(0 9px 20px #a76b7d14);
+}
+
+.brand-rule {
+  margin-top: -3px;
+  display: flex;
+  align-items: center;
+  width: min(240px, 78%);
+  gap: 13px;
+  font-size: 16px;
+  color: var(--olive);
+}
+.brand-rule::before, .brand-rule::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid #dfcad2;
+}
+
+.eyebrow {
+  color: var(--pink-ink);
+  letter-spacing: .19em;
+  font-weight: 700;
+  font-size: 10px;
+  margin: 0 0 10px;
+}
+
+.login-heading h1 {
+  margin: 0;
+  font: 600 clamp(35px, 3.1vw, 46px)/1.11 'Playfair Display', Georgia, serif;
+  letter-spacing: -.035em;
+}
+.login-heading h1 em { font-weight: 500; color: var(--pink-ink); }
+.login-subtitle {
+  margin: 12px 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 360px;
+}
+
+.login-form { display: flex; flex-direction: column; }
+.login-form label { font-size: 12px; font-weight: 700; margin: 8px 0 7px; }
+.login-form input {
+  width: 100%;
+  border: 1px solid #e9d8df;
+  border-radius: 11px;
+  height: 46px;
+  padding: 0 15px;
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+  transition: box-shadow .2s, border-color .2s;
+  font-size: 14px;
+}
+.login-form input::placeholder { color: #b1a3ab; }
+.login-form input:focus { border-color: var(--pink); box-shadow: 0 0 0 4px #e75c8e1b; }
+.password-wrap { position: relative; }
+.password-wrap input { padding-right: 92px; }
+.password-toggle {
+  position: absolute;
+  right: 6px;
+  top: 5px;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 10px;
+  background: transparent;
+  color: var(--pink-ink);
+  font-weight: 700;
+  font-size: 12px;
+}
+.password-toggle:hover { background: #fff0f4; }
+.submit-login {
+  margin-top: 18px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  background: linear-gradient(100deg, #ca3f73, #e65d8a);
+  box-shadow: 0 10px 24px #d34f802d;
+  font-weight: 700;
+  font-size: 14px;
+  transition: transform .18s, filter .18s;
+}
+.submit-login span:last-child { font-size: 23px; font-weight: 400; line-height: 1; }
+.submit-login:hover:not(:disabled) { transform: translateY(-2px); filter: saturate(1.12); }
+.submit-login:disabled { opacity: .65; cursor: wait; }
+.login-error {
+  margin: 12px 0 0;
+  padding: 11px 13px;
+  border: 1px solid #f4c7d5;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.45;
+  background: #fff0f4;
+  color: #a42e55;
+}
+.login-footnote { color: #988993; font-size: 11px; line-height: 1.5; text-align: center; margin: 13px 0 0; }
+.login-bottom-note { text-align: center; letter-spacing: .19em; color: #af9aa6; font-size: 9px; font-weight: 700; padding: 5px 0; }
+.login-bottom-note span { color: var(--pink); padding: 0 5px; }
+
+/* Una sola imagen: ocupa la altura disponible, nunca crece por su contenido. */
+.login-gallery-panel {
+  position: relative;
+  min-width: 0;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #e8cbd4;
+}
+.login-hero-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+}
+.login-gallery-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(48, 28, 41, .3), transparent 26%, transparent 53%, rgba(48, 28, 41, .66));
+  pointer-events: none;
+}
+.gallery-topline {
+  position: absolute;
+  top: 25px;
+  left: 30px;
+  z-index: 1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: #fff;
+  text-shadow: 0 1px 8px #0005;
+}
+.gallery-topline span { margin-left: 10px; font-size: 17px; }
+.gallery-message {
+  position: absolute;
+  z-index: 1;
+  bottom: 36px;
+  left: 30px;
+  right: 30px;
+  color: white;
+  text-shadow: 0 2px 14px #0006;
+}
+.gallery-message p { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .19em; }
+.gallery-message h2 { margin: 0; font: 600 clamp(26px, 3vw, 40px)/1.18 'Playfair Display', Georgia, serif; }
+.gallery-message h2 em { font-weight: 500; }
+
+@media (max-width: 850px) {
+  .login-layout { grid-template-columns: 1fr; }
+  .login-form-panel { min-height: auto; padding: 24px 24px 20px; }
+  .login-form-content { max-width: 460px; }
+  .login-gallery-panel { min-height: 220px; height: 220px; }
+  .login-hero-image { object-position: center 45%; }
+  .gallery-topline { top: 18px; left: 22px; }
+  .gallery-message { bottom: 16px; left: 22px; }
+  .gallery-message h2 { font-size: 25px; }
+}
+@media (max-width: 540px) {
+  .login-form-panel { padding-inline: 20px; }
+  .login-heading h1 { font-size: 36px; }
+  .brand-logo { width: 114px; height: 114px; }
+  .login-gallery-panel { min-height: 190px; height: 190px; }
+  .gallery-message h2 { font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .submit-login { transition: none; }
+}
