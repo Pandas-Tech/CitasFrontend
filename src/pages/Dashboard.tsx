@@ -257,6 +257,7 @@ export default function Dashboard() {
         </a>
         <nav className="dn-nav" aria-label="Menú principal">
           <a href="#inicio">Inicio</a>
+          <Link to="/servicios">Servicios</Link>
           <a href="#promociones">Promociones</a>
           <a href="#disenos">Diseños</a>
           {esAdmin && <Link to="/gestion">Usuarios · Clientas · Empleados</Link>}
@@ -276,6 +277,7 @@ export default function Dashboard() {
             <div className="dn-hero-acciones">
               <a className="dn-boton-rosa" href="#promociones">Ver promociones <span aria-hidden="true">↗</span></a>
               <a className="dn-boton-linea" href="#disenos">Nuestros diseños</a>
+              <Link className="dn-boton-linea" to="/servicios">Catálogo de servicios</Link>
               {esAdmin && <Link className="dn-boton-linea" to="/gestion">Gestionar personas</Link>}
             </div>
           </div>

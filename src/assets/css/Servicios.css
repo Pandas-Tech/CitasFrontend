@@ -1,0 +1,58 @@
+/* Módulo de servicios: clases sv-* para no alterar Dashboard ni Gestión. */
+.sv-pagina { min-height: 100vh; color: #392d35; background: linear-gradient(135deg, #fffaf9 0%, #fff2f6 100%); }
+.sv-pagina * { box-sizing: border-box; }
+.sv-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px clamp(16px, 4vw, 70px); background: #fffdfc; border-bottom: 1px solid #f1dce4; }
+.sv-marca { display: flex; gap: 10px; align-items: center; text-decoration: none; color: #372c34; }
+.sv-marca img { width: 60px; height: 60px; object-fit: contain; }
+.sv-marca strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 22px; }
+.sv-marca small { display: block; color: #c34679; font-size: 9px; letter-spacing: .12em; font-weight: 800; }
+.sv-header-acciones { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; }
+.sv-saludo { font-size: 12px; color: #806d77; }
+.sv-boton-volver { background: #fff; border: 1px solid #eed0dc; border-radius: 9px; padding: 9px 13px; text-decoration: none; color: #a73d6b; font-weight: 700; cursor: pointer; font-size: 12px; font-family: inherit; }
+.sv-boton-volver:hover { background: #fff1f6; }
+.sv-contenedor { max-width: 1300px; margin: 0 auto; padding: 34px clamp(16px, 4vw, 44px); }
+.sv-presentacion { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 25px; }
+.sv-kicker { color: #b74576; font-size: 10px; letter-spacing: .16em; font-weight: 800; }
+.sv-presentacion h1 { font: 600 clamp(30px, 4.5vw, 48px) 'Playfair Display', Georgia, serif; margin: 11px 0; }
+.sv-presentacion h1 em { color: #ca497a; font-weight: 500; }
+.sv-presentacion p:last-child { color: #806f78; font-size: 14px; line-height: 1.6; max-width: 670px; }
+.sv-contador { font-size: 12px; color: #a04469; border-radius: 99px; padding: 8px 14px; border: 1px solid #eccbd8; background: #fff; }
+.sv-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+.sv-grid.sv-admin { grid-template-columns: minmax(300px, .85fr) minmax(0, 1.4fr); }
+.sv-tarjeta { background: #fff; border: 1px solid #efd9e2; box-shadow: 0 10px 30px #9e4b7208; border-radius: 17px; padding: clamp(18px, 2.4vw, 28px); min-width: 0; }
+.sv-tarjeta h2 { font: 600 27px 'Playfair Display', Georgia, serif; margin: 8px 0 19px; }
+.sv-formulario label, .sv-busqueda span { display: block; color: #5d4a57; font-size: 12px; font-weight: 750; margin: 14px 0 6px; }
+.sv-formulario input, .sv-formulario textarea, .sv-busqueda input { width: 100%; background: #fffcfb; color: #392d35; border: 1px solid #ebd2dc; border-radius: 10px; padding: 12px 13px; font-size: 13px; font-family: inherit; outline: none; }
+.sv-formulario input:focus, .sv-formulario textarea:focus, .sv-busqueda input:focus { border-color: #d45488; box-shadow: 0 0 0 3px #fae4ee; }
+.sv-formulario textarea { resize: vertical; min-height: 84px; }
+.sv-form-fila { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.sv-ayuda { color: #9c7d8e; font-size: 11px; line-height: 1.5; margin: 10px 0 13px; }
+.sv-form-acciones { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 18px; }
+.sv-boton-principal { border: 0; background: linear-gradient(110deg, #c64477, #e35187); color: #fff; border-radius: 10px; padding: 12px 18px; font-size: 13px; font-weight: 750; font-family: inherit; cursor: pointer; }
+.sv-boton-principal:hover { filter: brightness(.96); }
+.sv-boton-principal:disabled, .sv-boton-secundario:disabled { opacity: .5; cursor: not-allowed; }
+.sv-boton-secundario { border: 1px solid #efc9d9; background: #fff; color: #a13d69; padding: 9px 12px; border-radius: 9px; cursor: pointer; font-size: 12px; font-weight: 700; font-family: inherit; }
+.sv-boton-secundario:hover { background: #fff1f6; }
+.sv-catalogo-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+.sv-catalogo-header h2 { margin-bottom: 0; }
+.sv-busqueda { width: min(100%, 245px); }
+.sv-busqueda span { margin-top: 0; }
+.sv-lista { display: flex; flex-direction: column; }
+.sv-servicio { padding: 17px 2px; display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid #f3e3ea; }
+.sv-servicio-contenido { min-width: 0; flex: 1; }
+.sv-servicio h3 { font-size: 15px; line-height: 1.5; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+.sv-servicio-titulo { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+.sv-detalles { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 13px; color: #8b7782; }
+.sv-detalles strong { color: #c33d74; font-weight: 800; font-size: 15px; }
+.sv-estado { border-radius: 50px; padding: 4px 9px; background: #eff8ef; color: #397443; font-size: 10px; font-weight: 800; }
+.sv-estado-apagado { background: #f3eef0; color: #97838c; }
+.sv-inactivo { opacity: .65; }
+.sv-acciones { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.sv-alerta { border-radius: 10px; padding: 13px 16px; font-size: 13px; margin-bottom: 18px; }
+.sv-error { color: #ae325f; background: #fff0f4; border: 1px solid #f5bed0; }
+.sv-exito { color: #367542; background: #f1fbf2; border: 1px solid #c4e9ca; }
+.sv-vacio { text-align: center; padding: 35px 14px; color: #a08794; font-size: 14px; }
+.sv-nota { font-size: 12px; color: #9a7e8c; text-align: center; margin: 20px 0 0; }
+.sv-footer { text-align: center; letter-spacing: .16em; color: #c392a7; margin: 45px 0 10px; font-size: 9px; }
+@media (max-width: 950px) { .sv-grid.sv-admin { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .sv-header { padding: 8px 14px; } .sv-marca img { width: 46px; height: 46px; } .sv-marca strong { font-size: 18px; } .sv-saludo { display: none; } .sv-contenedor { padding: 22px 14px; } .sv-servicio { flex-direction: column; } .sv-acciones { align-self: flex-start; } }
