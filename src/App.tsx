@@ -2,6 +2,8 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import ProtectedRoute from './routes/ProtectedRoute';
+import AdminRoute from './routes/AdminRoute';
+import GestionPersonas from './pages/GestionPersonas';
 
 export default function App() {
     return (
@@ -9,6 +11,7 @@ export default function App() {
             <Route path="/login" element={<Login />} />
             <Route element={<ProtectedRoute />}>
                 <Route path="/dashboard" element={<Dashboard />} />
+                <Route element={<AdminRoute />}><Route path="/gestion" element={<GestionPersonas />} /></Route>
             </Route>
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>

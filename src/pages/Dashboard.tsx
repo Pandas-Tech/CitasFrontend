@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import axios from 'axios';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { obtenerResumenDashboard } from '../api/dashboard';
 import type { RespuestaDashboard } from '../types/dashboard';
@@ -88,6 +89,8 @@ function PublicacionCard({ publicacion, esDiseno }: { publicacion: Publicacion; 
 export default function Dashboard() {
   const { usuario, logout } = useAuth();
   const esAdmin = usuario?.rol === 'ADMIN';
+  const esEmpleado = usuario?.rol === 'EMPLEADO';
+  const mostrarResumenOperativo = esAdmin || esEmpleado;
   const [datos, setDatos] = useState<RespuestaPublicaciones>({ promociones: [], disenos: [] });
   const [resumen, setResumen] = useState<RespuestaDashboard | null>(null);
   const [errorResumen, setErrorResumen] = useState('');
@@ -139,16 +142,32 @@ export default function Dashboard() {
 
   useEffect(() => {
     void cargarPublicaciones();
+  }, [cargarPublicaciones]);
+
+  useEffect(() => {
+    // CLIENTE tiene su agenda en un apartado independiente; no pedimos
+    // el resumen operativo ni mostramos indicadores duplicados en Inicio.
+    if (!mostrarResumenOperativo) {
+      setResumen(null);
+      setErrorResumen('');
+      return;
+    }
+
+    let vigente = true;
     const cargarResumen = async () => {
       try {
-        setResumen(await obtenerResumenDashboard());
-        setErrorResumen('');
+        const respuesta = await obtenerResumenDashboard();
+        if (vigente) {
+          setResumen(respuesta);
+          setErrorResumen('');
+        }
       } catch (err: unknown) {
-        setErrorResumen(errorApi(err, 'No se pudo cargar el resumen de citas.'));
+        if (vigente) setErrorResumen(errorApi(err, 'No se pudo cargar el resumen de citas.'));
       }
     };
     void cargarResumen();
-  }, [cargarPublicaciones]);
+    return () => { vigente = false; };
+  }, [mostrarResumenOperativo]);
 
   useEffect(() => {
     if (panelAdmin && esAdmin) void cargarPublicacionesAdmin();
@@ -240,6 +259,7 @@ export default function Dashboard() {
           <a href="#inicio">Inicio</a>
           <a href="#promociones">Promociones</a>
           <a href="#disenos">Diseños</a>
+          {esAdmin && <Link to="/gestion">Usuarios · Clientas · Empleados</Link>}
         </nav>
         <div className="dn-cuenta">
           <span className="dn-nombre-usuario">{usuario.nombre}</span>
@@ -256,6 +276,7 @@ export default function Dashboard() {
             <div className="dn-hero-acciones">
               <a className="dn-boton-rosa" href="#promociones">Ver promociones <span aria-hidden="true">↗</span></a>
               <a className="dn-boton-linea" href="#disenos">Nuestros diseños</a>
+              {esAdmin && <Link className="dn-boton-linea" to="/gestion">Gestionar personas</Link>}
             </div>
           </div>
           <div className="dn-hero-foto">
@@ -264,34 +285,40 @@ export default function Dashboard() {
           </div>
         </section>
 
-        <div className="dn-info-strip" aria-label="Resumen de citas">
-          <div><small>CITAS DE HOY</small><strong>{resumen?.resumen.citas_hoy ?? '—'}</strong></div>
-          <div><small>PRÓXIMAS CITAS</small><strong>{resumen?.resumen.citas_proximas ?? '—'}</strong></div>
-          <div><small>POR CONFIRMAR</small><strong>{resumen?.resumen.citas_pendientes ?? '—'}</strong></div>
-          <div><small>COMPLETADAS</small><strong>{resumen?.resumen.citas_completadas ?? '—'}</strong></div>
-        </div>
-
-        {errorResumen && <p className="dn-alerta" role="alert">{errorResumen}</p>}
-        <section className="dn-proximas">
-          <div className="dn-proximas-encabezado">
-            <div><p className="dn-kicker">TU AGENDA</p><h2>{usuario.rol === 'ADMIN' ? 'Próximas citas del estudio' : usuario.rol === 'EMPLEADO' ? 'Mis próximas atenciones' : 'Mis próximas citas'}</h2></div>
-            <span className="dn-proximas-count">{resumen?.proximas_citas.length ?? '—'} en pantalla</span>
-          </div>
-          {resumen && resumen.proximas_citas.length > 0 ? (
-            <div className="dn-citas-lista">
-              {resumen.proximas_citas.map((cita) => (
-                <article className="dn-cita" key={cita.id_cita}>
-                  <div className="dn-cita-fecha">
-                    <strong>{new Date(cita.inicio).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', timeZone: 'America/Mexico_City' })}</strong>
-                    <small>{new Date(cita.inicio).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Mexico_City' })}</small>
-                  </div>
-                  <div className="dn-cita-detalle"><strong>{cita.servicio}</strong><small>{usuario.rol === 'CLIENTE' ? `Atiende: ${cita.empleado}` : `Cliente: ${cita.cliente}`}</small></div>
-                  <span className="dn-cita-estado">{cita.estado}</span>
-                </article>
-              ))}
+        {mostrarResumenOperativo && (
+          <>
+            <div className="dn-info-strip" aria-label="Resumen de citas">
+              <div><small>CITAS DE HOY</small><strong>{resumen?.resumen.citas_hoy ?? '—'}</strong></div>
+              <div><small>PRÓXIMAS CITAS</small><strong>{resumen?.resumen.citas_proximas ?? '—'}</strong></div>
+              <div><small>POR CONFIRMAR</small><strong>{resumen?.resumen.citas_pendientes ?? '—'}</strong></div>
+              <div><small>COMPLETADAS</small><strong>{resumen?.resumen.citas_completadas ?? '—'}</strong></div>
             </div>
-          ) : <p className="dn-citas-vacias">{resumen ? 'No hay próximas citas registradas.' : 'Consultando agenda…'}</p>}
-        </section>
+            {errorResumen && <p className="dn-alerta" role="alert">{errorResumen}</p>}
+          </>
+        )}
+
+        {esEmpleado && (
+          <section className="dn-proximas">
+            <div className="dn-proximas-encabezado">
+              <div><p className="dn-kicker">TU AGENDA</p><h2>Mis próximas atenciones</h2></div>
+              <span className="dn-proximas-count">{resumen?.proximas_citas.length ?? '—'} en pantalla</span>
+            </div>
+            {resumen && resumen.proximas_citas.length > 0 ? (
+              <div className="dn-citas-lista">
+                {resumen.proximas_citas.map((cita) => (
+                  <article className="dn-cita" key={cita.id_cita}>
+                    <div className="dn-cita-fecha">
+                      <strong>{new Date(cita.inicio).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', timeZone: 'America/Mexico_City' })}</strong>
+                      <small>{new Date(cita.inicio).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Mexico_City' })}</small>
+                    </div>
+                    <div className="dn-cita-detalle"><strong>{cita.servicio}</strong><small>{`Clienta: ${cita.cliente}`}</small></div>
+                    <span className="dn-cita-estado">{cita.estado}</span>
+                  </article>
+                ))}
+              </div>
+            ) : <p className="dn-citas-vacias">{resumen ? 'No hay próximas citas registradas.' : 'Consultando agenda…'}</p>}
+          </section>
+        )}
 
         {error && <div className="dn-alerta" role="alert">{error} <button type="button" onClick={() => void cargarPublicaciones()}>Reintentar</button></div>}
 

@@ -1,0 +1,56 @@
+/* Dary Nails · Gestión: estilos encapsulados en gp-* para respetar Dashboard.css. */
+.gp-pagina { min-height: 100vh; background: linear-gradient(140deg, #fffaf9 12%, #fff1f6 100%); color: #382d36; }
+.gp-pagina * { box-sizing: border-box; }
+.gp-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px clamp(18px, 5vw, 78px); background: #fffdfc; border-bottom: 1px solid #f1dde4; }
+.gp-marca { display: flex; align-items: center; gap: 11px; color: #352c32; text-decoration: none; }
+.gp-marca img { width: 61px; height: 61px; object-fit: contain; }
+.gp-marca strong { display: block; font: 600 21px 'Playfair Display', Georgia, serif; }
+.gp-marca small { display: block; font-size: 9px; color: #bf5080; font-weight: 800; letter-spacing: .14em; }
+.gp-header-acciones { display: flex; align-items: center; gap: 15px; font-size: 12px; color: #816b78; }
+.gp-volver, .gp-salir { border: 1px solid #eacbd7; background: white; color: #a33b64; border-radius: 9px; padding: 10px 14px; font-weight: 700; text-decoration: none; cursor: pointer; font-size: 12px; }
+.gp-volver:hover, .gp-salir:hover { background: #fff0f5; }
+.gp-contenedor { max-width: 1350px; margin: 0 auto; padding: 34px clamp(16px, 4vw, 46px); }
+.gp-encabezado { margin-bottom: 24px; }
+.gp-kicker, .gp-etiqueta { color: #b94676; letter-spacing: .18em; font-size: 10px; font-weight: 800; }
+.gp-encabezado h1 { font: 600 clamp(32px, 4vw, 48px) 'Playfair Display', Georgia, serif; margin: 10px 0 12px; }
+.gp-encabezado h1 em { color: #c64979; font-weight: 500; }
+.gp-encabezado p:last-child { color: #826f7a; font-size: 14px; line-height: 1.65; max-width: 700px; }
+.gp-pestanas { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #edd6de; margin-bottom: 22px; }
+.gp-pestana { border: 0; background: transparent; padding: 14px 20px; color: #84727c; border-bottom: 3px solid transparent; font-size: 14px; font-weight: 750; cursor: pointer; }
+.gp-pestana:hover { color: #b94376; }
+.gp-pestana.activa { color: #b94376; border-color: #da558b; }
+.gp-resumen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+.gp-resumen > div { background: #fff; border: 1px solid #eedde4; border-radius: 14px; padding: 17px 20px; }
+.gp-resumen span { display: block; color: #9c7f90; font-size: 10px; font-weight: 800; letter-spacing: .1em; margin-bottom: 10px; }
+.gp-resumen strong { font: 600 32px 'Playfair Display', Georgia, serif; color: #b74a77; }
+.gp-columnas { display: grid; grid-template-columns: minmax(310px, .82fr) minmax(0, 1.5fr); gap: 20px; align-items: start; }
+.gp-tarjeta { min-width: 0; background: #fff; border: 1px solid #efdce4; border-radius: 17px; padding: clamp(17px, 2.3vw, 26px); box-shadow: 0 8px 32px #a95d7a08; }
+.gp-bloque-titulo h2, .gp-lista-titulo h2 { font: 600 26px 'Playfair Display', Georgia, serif; margin: 8px 0 18px; }
+.gp-form label, .gp-buscar { display: flex; flex-direction: column; gap: 7px; font-size: 12px; font-weight: 700; margin-bottom: 15px; color: #5b4955; }
+.gp-form input, .gp-form select, .gp-buscar input { width: 100%; padding: 11px 12px; border: 1px solid #ebd2dc; border-radius: 10px; background: #fffdfc; color: #382d36; font-size: 13px; outline: none; font-family: inherit; }
+.gp-form input:focus, .gp-form select:focus, .gp-buscar input:focus { border-color: #cf5887; box-shadow: 0 0 0 3px #edc2d23d; }
+.gp-form select:disabled { background: #f8f2f4; }
+.gp-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.gp-ayuda { font-size: 12px; color: #93808a; line-height: 1.6; }
+.gp-acciones { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+.gp-boton { border: 0; background: linear-gradient(120deg, #c43b72, #e4548b); color: #fff; padding: 11px 17px; border-radius: 10px; font-size: 12px; font-weight: 750; cursor: pointer; }
+.gp-secundario { border: 1px solid #eac9d5; background: white; color: #ae426f; padding: 10px 13px; border-radius: 10px; font-size: 12px; font-weight: 750; cursor: pointer; }
+.gp-boton:disabled, .gp-secundario:disabled, .gp-fila-acciones button:disabled { opacity: .5; cursor: not-allowed; }
+.gp-lista-titulo { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; }
+.gp-scroll { overflow-x: auto; border: 1px solid #f3e2e8; border-radius: 11px; }
+.gp-tabla { border-collapse: collapse; width: 100%; min-width: 570px; font-size: 12px; }
+.gp-tabla th { padding: 14px 12px; background: #fff3f7; color: #875b72; text-align: left; white-space: nowrap; }
+.gp-tabla td { border-top: 1px solid #f3e6eb; padding: 13px 12px; vertical-align: middle; color: #584752; }
+.gp-tabla td strong { display: block; font-weight: 750; }
+.gp-tabla td small { display: block; margin-top: 5px; color: #96808c; overflow-wrap: anywhere; }
+.gp-estado { display: inline-flex; border-radius: 100px; padding: 5px 9px; font-size: 10px; font-weight: 850; }
+.gp-estado.si { background: #e8f7ee; color: #267652; }
+.gp-estado.no { background: #f4eef0; color: #946876; }
+.gp-fila-acciones { display: flex; flex-wrap: wrap; gap: 6px; }
+.gp-fila-acciones button { border: 1px solid #ebd2dd; background: #fff; border-radius: 7px; padding: 7px 9px; color: #a73d6a; font-size: 11px; font-weight: 750; cursor: pointer; }
+.gp-fila-acciones button:hover { background: #fff0f5; }
+.gp-error { color: #9c325a; background: #fff1f6; border: 1px solid #f2bfd3; border-radius: 9px; padding: 12px; font-size: 12px; }
+.gp-exito { color: #276d51; background: #edf9f1; border: 1px solid #bce4ce; border-radius: 9px; padding: 12px; font-size: 12px; }
+.gp-footer { text-align: center; font-size: 10px; letter-spacing: .14em; color: #bd9cae; margin-top: 34px; font-weight: 700; }
+@media (max-width: 1060px) { .gp-columnas { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .gp-header { flex-wrap: wrap; } .gp-header-acciones > span { display: none; } .gp-contenedor { padding: 20px 15px; } .gp-dos { grid-template-columns: 1fr; } .gp-resumen { gap: 7px; } .gp-resumen > div { padding: 12px; } .gp-resumen strong { font-size: 25px; } .gp-pestana { padding: 12px 13px; } }
