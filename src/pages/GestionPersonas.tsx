@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import ThemeToggle from '../components/ThemeToggle';
 import UsuariosPanel from '../components/gestion/UsuariosPanel';
 import FichasPanel from '../components/gestion/FichasPanel';
 import logo from '../assets/images/logo-dary-nails.png';
@@ -20,6 +21,7 @@ export default function GestionPersonas() {
           <span><strong>Dary Nails</strong><small>ESTUDIO DE UÑAS</small></span>
         </Link>
         <div className="gp-header-acciones">
+          <ThemeToggle />
           <span>{usuario?.nombre} · Administración</span>
           <Link to="/dashboard" className="gp-volver">← Dashboard</Link>
           <button type="button" className="gp-salir" onClick={logout}>Salir</button>

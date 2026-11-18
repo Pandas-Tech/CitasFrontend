@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import ThemeToggle from '../components/ThemeToggle';
 import {
   obtenerServicios, obtenerServiciosAdmin, crearServicio,
   editarServicio, cambiarEstadoServicio,
@@ -157,6 +158,7 @@ export default function Servicios() {
           <span><strong>Dary Nails</strong><small>ESTUDIO DE UÑAS</small></span>
         </Link>
         <nav className="sv-header-acciones" aria-label="Navegación de servicios">
+          <ThemeToggle />
           <span className="sv-saludo">{usuario.nombre} · {usuario.rol}</span>
           <Link className="sv-boton-volver" to="/dashboard">← Inicio</Link>
           <button className="sv-boton-volver" type="button" onClick={logout}>Salir</button>

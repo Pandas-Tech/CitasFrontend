@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
+import ThemeToggle from '../components/ThemeToggle';
 import type { RespuestaError } from '../types/auth';
 import logo from '../assets/images/logo-dary-nails.png';
 import local1 from '../assets/images/local-1.jpg';
@@ -40,6 +41,7 @@ export default function Login() {
     return (
         <main className="login-layout">
             <section className="login-form-panel" aria-label="Iniciar sesión en Dary Nails">
+                <div className="dn-theme-login"><ThemeToggle /></div>
                 <div className="login-form-content">
                     <div className="brand-lockup">
                         <img className="brand-logo" src={logo} alt="Dary Nails, estudio de uñas" />

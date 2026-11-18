@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import ThemeToggle from '../components/ThemeToggle';
 import { obtenerResumenDashboard } from '../api/dashboard';
 import type { RespuestaDashboard } from '../types/dashboard';
 import {
@@ -263,6 +264,7 @@ export default function Dashboard() {
           {esAdmin && <Link to="/gestion">Usuarios · Clientas · Empleados</Link>}
         </nav>
         <div className="dn-cuenta">
+          <ThemeToggle />
           <span className="dn-nombre-usuario">{usuario.nombre}</span>
           <button type="button" className="dn-salir" onClick={logout}>Salir</button>
         </div>
