@@ -262,6 +262,7 @@ export default function Dashboard() {
           <a href="#promociones">Promociones</a>
           <a href="#disenos">Diseños</a>
           {esAdmin && <Link to="/gestion">Usuarios · Clientas · Empleados</Link>}
+          {esAdmin && <Link to="/configuracion-agenda">Configurar agenda</Link>}
         </nav>
         <div className="dn-cuenta">
           <ThemeToggle />
@@ -281,6 +282,7 @@ export default function Dashboard() {
               <a className="dn-boton-linea" href="#disenos">Nuestros diseños</a>
               <Link className="dn-boton-linea" to="/servicios">Catálogo de servicios</Link>
               {esAdmin && <Link className="dn-boton-linea" to="/gestion">Gestionar personas</Link>}
+              {esAdmin && <Link className="dn-boton-linea" to="/configuracion-agenda">Horarios del equipo</Link>}
             </div>
           </div>
           <div className="dn-hero-foto">

@@ -5,6 +5,7 @@ import ProtectedRoute from './routes/ProtectedRoute';
 import AdminRoute from './routes/AdminRoute';
 import GestionPersonas from './pages/GestionPersonas';
 import Servicios from './pages/Servicios';
+import ConfiguracionAgenda from './pages/ConfiguracionAgenda';
 
 export default function App() {
     return (
@@ -13,7 +14,7 @@ export default function App() {
             <Route element={<ProtectedRoute />}>
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/servicios" element={<Servicios />} />
-                <Route element={<AdminRoute />}><Route path="/gestion" element={<GestionPersonas />} /></Route>
+                <Route element={<AdminRoute />}><Route path="/gestion" element={<GestionPersonas />} /><Route path="/configuracion-agenda" element={<ConfiguracionAgenda />} /></Route>
             </Route>
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
