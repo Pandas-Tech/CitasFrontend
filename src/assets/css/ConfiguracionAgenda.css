@@ -135,3 +135,17 @@ html[data-theme='dark'] .ca-pestanas button.ca-activa { background: #b94176; col
   .ca-fila, .ca-consulta { grid-template-columns: 1fr; }
   .ca-consulta button { grid-column: auto; }
 }
+
+/* Selección de días consecutivos para crear turnos semanales en lote. */
+.ca-rango-dias { margin-top: 4px; }
+.ca-rango-dias label { display: block; margin-bottom: 7px; }
+.ca-rango-resumen {
+  margin: 12px 0 6px;
+  padding: 10px 12px;
+  background: var(--ca-acento-claro);
+  color: var(--ca-acento);
+  border: 1px solid var(--ca-borde);
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.5;
+}

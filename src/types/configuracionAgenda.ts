@@ -34,6 +34,21 @@ export interface DatosHorario {
   activo: number;
 }
 
+export interface DatosRangoHorario {
+  dia_desde: number;
+  dia_hasta: number;
+  hora_inicio: string;
+  hora_fin: string;
+}
+
+export interface ResultadoRangoHorario {
+  mensaje: string;
+  creados: number;
+  omitidos: number;
+  dias_creados: number[];
+  dias_omitidos: number[];
+}
+
 export interface BloqueoAgenda {
   id_bloqueo: number;
   id_empleado: number;

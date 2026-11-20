@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import logo from '../assets/images/logo-dary-nails.png';
 import {
   obtenerCatalogosAgenda, obtenerAsignaciones, guardarAsignaciones,
-  obtenerHorarios, crearHorario, editarHorario, cambiarEstadoHorario,
+  obtenerHorarios, crearHorariosRango, editarHorario, cambiarEstadoHorario,
   obtenerBloqueos, crearBloqueo, eliminarBloqueo, obtenerDisponibilidad,
 } from '../api/configuracionAgenda';
 import type {
@@ -16,7 +16,7 @@ import type {
 import '../assets/css/ConfiguracionAgenda.css';
 
 const dias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
-const horarioInicial: DatosHorario = { dia_semana: 1, hora_inicio: '09:00', hora_fin: '13:00', activo: 1 };
+const horarioInicial: DatosHorario = { dia_semana: 1, hora_inicio: '09:00', hora_fin: '18:00', activo: 1 };
 const bloqueInicial = { inicio: '', fin: '', motivo: '' };
 type Pestana = 'servicios' | 'horarios' | 'bloqueos' | 'disponibilidad';
 
@@ -48,6 +48,8 @@ export default function ConfiguracionAgenda() {
   const [horarios, setHorarios] = useState<HorarioLaboral[]>([]);
   const [bloqueos, setBloqueos] = useState<BloqueoAgenda[]>([]);
   const [formHorario, setFormHorario] = useState<DatosHorario>({ ...horarioInicial });
+  const [diaDesde, setDiaDesde] = useState(1);
+  const [diaHasta, setDiaHasta] = useState(5);
   const [editandoHorario, setEditandoHorario] = useState<number | null>(null);
   const [formBloqueo, setFormBloqueo] = useState({ ...bloqueInicial });
   const [consultaServicio, setConsultaServicio] = useState(0);
@@ -82,6 +84,7 @@ export default function ConfiguracionAgenda() {
     setEspacios(null);
     setEditandoHorario(null);
     setFormHorario({ ...horarioInicial });
+    setDiaDesde(1); setDiaHasta(5);
     setFormBloqueo({ ...bloqueInicial });
     Promise.all([obtenerAsignaciones(empleadoId), obtenerHorarios(empleadoId), obtenerBloqueos(empleadoId)])
       .then(([ids, horas, ausencias]) => {
@@ -127,16 +130,27 @@ export default function ConfiguracionAgenda() {
     if (formHorario.hora_inicio >= formHorario.hora_fin) {
       setError('La hora de salida debe ser posterior a la entrada.'); return;
     }
+    if (editandoHorario === null && diaDesde > diaHasta) {
+      setError('El día inicial no puede ser posterior al día final.'); return;
+    }
     setProcesando(true); setError(''); setMensaje('');
     try {
+      let resultadoRango = null;
       if (editandoHorario === null) {
-        await crearHorario(empleadoId, formHorario);
+        resultadoRango = await crearHorariosRango(empleadoId, {
+          dia_desde: diaDesde, dia_hasta: diaHasta,
+          hora_inicio: formHorario.hora_inicio, hora_fin: formHorario.hora_fin,
+        });
       } else {
         await editarHorario(editandoHorario, formHorario);
       }
       setHorarios(await obtenerHorarios(empleadoId));
       setFormHorario({ ...horarioInicial }); setEditandoHorario(null);
-      mostrarExito(editandoHorario === null ? 'Turno registrado.' : 'Turno actualizado.');
+      if (resultadoRango) {
+        mostrarExito(`${resultadoRango.creados} turno(s) registrado(s). ${resultadoRango.omitidos} ya existía(n) y se omitieron.`);
+      } else {
+        mostrarExito('Turno actualizado.');
+      }
     } catch (err: unknown) { setError(extraerMensaje(err)); }
     finally { setProcesando(false); }
   };
@@ -290,12 +304,36 @@ export default function ConfiguracionAgenda() {
               <div className="ca-dos-columnas">
                 <form id="ca-form-turno" className="ca-tarjeta" onSubmit={(e) => { void guardarHorario(e); }}>
                   <p className="ca-kicker">JORNADA SEMANAL</p>
-                  <h2>{editandoHorario === null ? 'Agregar turno' : 'Editar turno'}</h2>
-                  <label htmlFor="ca-dia">Día de la semana</label>
-                  <select id="ca-dia" value={formHorario.dia_semana}
-                    onChange={(e) => setFormHorario((f) => ({ ...f, dia_semana: Number(e.target.value) }))}>
-                    {dias.map((dia, i) => <option key={dia} value={i + 1}>{dia}</option>)}
-                  </select>
+                  <h2>{editandoHorario === null ? 'Agregar turnos por rango' : 'Editar turno'}</h2>
+                  {editandoHorario === null ? (
+                    <>
+                      <div className="ca-fila ca-rango-dias">
+                        <div><label htmlFor="ca-dia-desde">Desde</label>
+                          <select id="ca-dia-desde" value={diaDesde}
+                            onChange={(e) => setDiaDesde(Number(e.target.value))}>
+                            {dias.map((dia, i) => <option key={dia} value={i + 1}>{dia}</option>)}
+                          </select></div>
+                        <div><label htmlFor="ca-dia-hasta">Hasta</label>
+                          <select id="ca-dia-hasta" value={diaHasta}
+                            onChange={(e) => setDiaHasta(Number(e.target.value))}>
+                            {dias.map((dia, i) => <option key={dia} value={i + 1}>{dia}</option>)}
+                          </select></div>
+                      </div>
+                      <p className="ca-rango-resumen">
+                        {diaDesde <= diaHasta
+                          ? `Se aplicará cada semana de ${dias[diaDesde - 1]} a ${dias[diaHasta - 1]} (${diaHasta - diaDesde + 1} día(s)).`
+                          : 'Selecciona un día final igual o posterior al inicial.'}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <label htmlFor="ca-dia">Día de la semana</label>
+                      <select id="ca-dia" value={formHorario.dia_semana}
+                        onChange={(e) => setFormHorario((f) => ({ ...f, dia_semana: Number(e.target.value) }))}>
+                        {dias.map((dia, i) => <option key={dia} value={i + 1}>{dia}</option>)}
+                      </select>
+                    </>
+                  )}
                   <div className="ca-fila">
                     <div><label htmlFor="ca-inicio">Entrada</label>
                       <input id="ca-inicio" type="time" required value={formHorario.hora_inicio}
@@ -311,10 +349,10 @@ export default function ConfiguracionAgenda() {
                         <option value={1}>Activo</option><option value={0}>Pausado</option>
                       </select></div>
                   )}
-                  <p className="ca-ayuda">Para agregar un descanso, crea dos turnos el mismo día: por ejemplo, 09:00–13:00 y 14:00–18:00.</p>
+                  <p className="ca-ayuda">Para un solo día, selecciona el mismo en Desde y Hasta. Para descansos, registra dos rangos: 09:00–13:00 y 14:00–18:00. Los turnos idénticos activos se omiten; si uno se cruza con otro diferente, no se crea ningún turno del rango.</p>
                   <div className="ca-acciones">
                     <button className="ca-boton" type="submit" disabled={procesando}>
-                      {procesando ? 'Guardando…' : editandoHorario === null ? 'Agregar turno' : 'Guardar turno'}</button>
+                      {procesando ? 'Guardando…' : editandoHorario === null ? 'Agregar rango de turnos' : 'Guardar turno'}</button>
                     {editandoHorario !== null && (
                       <button className="ca-boton-linea" type="button" onClick={() => {
                         setEditandoHorario(null); setFormHorario({ ...horarioInicial });

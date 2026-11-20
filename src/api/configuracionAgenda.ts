@@ -1,6 +1,6 @@
 import api from './api';
 import type {
-  BloqueoAgenda, CatalogosAgenda, DatosBloqueo, DatosHorario,
+  BloqueoAgenda, CatalogosAgenda, DatosBloqueo, DatosHorario, DatosRangoHorario, ResultadoRangoHorario,
   HorarioDisponible, HorarioLaboral,
 } from '../types/configuracionAgenda';
 
@@ -30,6 +30,13 @@ export const obtenerHorarios = async (idEmpleado: number): Promise<HorarioLabora
 
 export const crearHorario = async (idEmpleado: number, horario: Omit<DatosHorario, 'activo'>) => {
   await api.post(`${BASE}/empleados/${idEmpleado}/horarios`, horario);
+};
+
+export const crearHorariosRango = async (idEmpleado: number, datos: DatosRangoHorario): Promise<ResultadoRangoHorario> => {
+  const { data } = await api.post<ResultadoRangoHorario>(
+    `${BASE}/empleados/${idEmpleado}/horarios/rango`, datos
+  );
+  return data;
 };
 
 export const editarHorario = async (idHorario: number, horario: DatosHorario) => {
