@@ -1,0 +1,124 @@
+/* Dary Nails — Reservaciones. Aislado de los módulos existentes. */
+.rs-pagina {
+  --rs-fondo: #fff9fb; --rs-tarjeta: #ffffff; --rs-texto: #382b35;
+  --rs-mutado: #8a737f; --rs-borde: #f0d7e2; --rs-rosa: #c54478;
+  --rs-campo: #fffdfd; --rs-suave: #fff0f6;
+  min-height: 100vh; background: var(--rs-fondo); color: var(--rs-texto);
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+.rs-pagina *, .rs-pagina *::before, .rs-pagina *::after { box-sizing: border-box; }
+.rs-pagina button, .rs-pagina input, .rs-pagina select, .rs-pagina textarea { font: inherit; }
+.rs-header { display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  flex-wrap: wrap; padding: 12px clamp(16px, 5vw, 64px); border-bottom: 1px solid var(--rs-borde);
+  background: var(--rs-tarjeta); }
+.rs-marca { display: flex; gap: 10px; align-items: center; color: var(--rs-texto); text-decoration: none; }
+.rs-marca img { width: 55px; height: 55px; object-fit: contain; background: #fff; border-radius: 50%; }
+.rs-marca strong { font: 700 22px 'Playfair Display', Georgia, serif; display: block; }
+.rs-marca small { display: block; font-size: 9px; letter-spacing: .12em; color: var(--rs-rosa); font-weight: 800; }
+.rs-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.rs-nav a, .rs-nav > button:not(.dn-theme-toggle) { text-decoration: none; padding: 9px 12px;
+  border: 1px solid var(--rs-borde); background: var(--rs-tarjeta); color: var(--rs-rosa);
+  border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: 700; }
+.rs-contenedor { max-width: 1170px; margin: auto; padding: 36px clamp(15px, 4vw, 42px) 80px; }
+.rs-intro { margin-bottom: 22px; }
+.rs-eyebrow { font-size: 11px; letter-spacing: .15em; font-weight: 800; color: var(--rs-rosa);
+  margin: 0 0 10px; }
+.rs-intro h1 { margin: 0; font: 600 clamp(32px, 4vw, 50px) 'Playfair Display', Georgia, serif; }
+.rs-intro h1 em { color: var(--rs-rosa); font-weight: 500; }
+.rs-intro > p:last-child { color: var(--rs-mutado); font-size: 14px; line-height: 1.6; }
+.rs-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.rs-tabs button { border: 1px solid var(--rs-borde); padding: 10px 17px; border-radius: 24px;
+  color: var(--rs-texto); background: var(--rs-tarjeta); cursor: pointer; font-size: 13px; font-weight: 700; }
+.rs-tabs button.activo { color: #fff; background: #c54478; border-color: #c54478; }
+.rs-panel { border: 1px solid var(--rs-borde); background: var(--rs-tarjeta);
+  box-shadow: 0 11px 30px #a8507610; border-radius: 18px; padding: clamp(18px, 3vw, 30px); }
+.rs-panel-encabezado { margin-bottom: 24px; }
+.rs-panel-encabezado h2 { font: 600 clamp(24px, 2.5vw, 30px) 'Playfair Display', Georgia, serif; margin: 0 0 8px; }
+.rs-panel-encabezado > p:last-child { font-size: 13px; color: var(--rs-mutado); margin: 0; }
+.rs-campo { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.rs-campo label, .rs-cancelacion label { font-size: 12px; font-weight: 800; }
+.rs-campo select, .rs-campo input, .rs-campo textarea, .rs-filtros input, .rs-cancelacion input {
+  background: var(--rs-campo); border: 1px solid var(--rs-borde); color: var(--rs-texto);
+  border-radius: 10px; padding: 12px; outline: none; width: 100%; min-width: 0; }
+.rs-campo select:focus-visible, .rs-campo input:focus-visible, .rs-campo textarea:focus-visible,
+.rs-pagina button:focus-visible, .rs-filtros input:focus-visible { outline: 2px solid var(--rs-rosa); outline-offset: 2px; }
+.rs-campo select:disabled { opacity: .65; }
+.rs-campo small { font-size: 11px; color: var(--rs-mutado); }
+.rs-campo-ancho { max-width: 550px; margin-bottom: 22px; }
+.rs-grid-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.rs-tarifa { border: 1px dashed var(--rs-borde); border-radius: 10px; background: var(--rs-suave); padding: 13px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; }
+.rs-tarifa span { color: var(--rs-mutado); font-size: 12px; }
+.rs-tarifa strong, .rs-tarifa b { font-size: 13px; }
+.rs-horarios { margin: 27px 0; border-top: 1px solid var(--rs-borde); padding-top: 20px; }
+.rs-horarios h3, .rs-grupo-hora h4 { margin: 0 0 7px; font-size: 16px; }
+.rs-horarios > p { color: var(--rs-mutado); font-size: 12px; margin: 0 0 16px; }
+.rs-grupo-hora { margin: 16px 0; }
+.rs-grupo-hora h4 { color: var(--rs-rosa); font-size: 12px; }
+.rs-grid-horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px; }
+.rs-grid-horas button { border: 1px solid var(--rs-borde); color: var(--rs-texto); background: var(--rs-campo);
+  border-radius: 12px; font-weight: 700; font-size: 13px; padding: 12px 7px; cursor: pointer; }
+.rs-grid-horas button small { display: block; color: var(--rs-mutado); font-size: 11px; margin-top: 3px; }
+.rs-grid-horas button:hover { border-color: var(--rs-rosa); }
+.rs-grid-horas button.elegido { background: #c54478; border-color: #c54478; color: #fff; }
+.rs-grid-horas button.elegido small { color: #fff; }
+.rs-sin-horarios { background: var(--rs-suave); border: 1px dashed var(--rs-borde);
+  border-radius: 14px; padding: 24px; color: var(--rs-mutado); font-size: 13px; text-align: center; }
+.rs-observaciones { max-width: 700px; }
+.rs-resumen { margin-top: 23px; border-top: 1px solid var(--rs-borde); padding-top: 22px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.rs-resumen > div { background: var(--rs-suave); border: 1px solid var(--rs-borde); border-radius: 12px;
+  padding: 17px; display: flex; flex-direction: column; gap: 7px; }
+.rs-resumen small { color: var(--rs-rosa); font-weight: 800; letter-spacing: .09em; font-size: 10px; }
+.rs-resumen strong { font-size: 14px; }
+.rs-resumen span, .rs-ayuda { font-size: 12px; color: var(--rs-mutado); }
+.rs-acciones { margin-top: 22px; display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+.rs-principal, .rs-secundario { border: 1px solid var(--rs-rosa); border-radius: 10px;
+  background: #c54478; color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; padding: 13px 19px; }
+.rs-principal:disabled, .rs-cita-botones button:disabled { opacity: .6; cursor: not-allowed; }
+.rs-secundario { color: var(--rs-rosa); background: var(--rs-tarjeta); }
+.rs-alerta, .rs-exito { border: 1px solid #e7a4bc; border-radius: 12px; background: #fff0f6;
+  color: #9d2957; padding: 13px 16px; margin-bottom: 17px; font-size: 13px; }
+.rs-exito { border-color: #a7d3ba; color: #286044; background: #edf9f2; }
+.rs-filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; padding-bottom: 18px;
+  border-bottom: 1px solid var(--rs-borde); }
+.rs-filtros label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 700; }
+.rs-filtros input { width: 170px; }
+.rs-filtros button, .rs-cita-botones button { padding: 10px 13px; border-radius: 9px; border: 1px solid var(--rs-borde);
+  background: var(--rs-tarjeta); color: var(--rs-rosa); font-size: 12px; font-weight: 800; cursor: pointer; }
+.rs-filtros span { margin-left: auto; font-size: 12px; color: var(--rs-mutado); }
+.rs-lista-citas { display: grid; gap: 12px; margin-top: 19px; }
+.rs-cita { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;
+  gap: 12px; border: 1px solid var(--rs-borde); border-radius: 13px; padding: 18px; background: var(--rs-campo); }
+.rs-cita-informacion { min-width: 0; flex: 1; }
+.rs-cita-id { display: flex; align-items: center; flex-wrap: wrap; gap: 9px;
+  color: var(--rs-rosa); letter-spacing: .06em; font-weight: 800; font-size: 10px; }
+.rs-cita h3 { margin: 10px 0 8px; font: 600 20px 'Playfair Display', Georgia, serif; }
+.rs-cita p { margin: 5px 0; font-size: 12px; color: var(--rs-mutado); }
+.rs-estado { border-radius: 999px; background: var(--rs-suave); padding: 5px 9px; font-size: 10px; }
+.rs-confirmada { color: #287b5c; background: #e3f7ee; }
+.rs-cancelada { color: #9b4559; background: #fbe1e7; }
+.rs-completada { color: #2d7050; background: #dff5e8; }
+.rs-cita-botones { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; max-width: 380px; }
+.rs-cancelacion { width: 100%; display: grid; gap: 8px; }
+.rs-footer { text-align: center; padding: 25px; font-size: 10px; letter-spacing: .12em; color: var(--rs-mutado); }
+html[data-theme='dark'] .rs-pagina { --rs-fondo: #1b151d; --rs-tarjeta: #2b222d; --rs-texto: #f7eaf0;
+  --rs-mutado: #cbb1bf; --rs-borde: #604554; --rs-rosa: #ffa3c4;
+  --rs-campo: #352934; --rs-suave: #392a37;
+  background: linear-gradient(140deg, #1b151d, #241a26); }
+html[data-theme='dark'] .rs-header { background: #261d28; }
+html[data-theme='dark'] .rs-tabs button.activo,
+html[data-theme='dark'] .rs-grid-horas button.elegido,
+html[data-theme='dark'] .rs-principal { background: #c54478; color: #fff; border-color: #c54478; }
+html[data-theme='dark'] .rs-tabs button.activo { color: #fff; }
+html[data-theme='dark'] .rs-alerta { color: #ffd3e1; background: #58283f; border-color: #ad647d; }
+html[data-theme='dark'] .rs-exito { color: #b4eccd; background: #214637; border-color: #4b9373; }
+html[data-theme='dark'] .rs-cancelada { color: #ffd8e2; background: #6b3c51; }
+html[data-theme='dark'] .rs-confirmada, html[data-theme='dark'] .rs-completada { color: #b4efcd; background: #325344; }
+@media (max-width: 690px) {
+  .rs-grid-form, .rs-resumen { grid-template-columns: 1fr; }
+  .rs-filtros label, .rs-filtros input { width: 100%; }
+  .rs-filtros span { width: 100%; margin-left: 0; }
+  .rs-header { align-items: flex-start; }
+  .rs-cita-botones { width: 100%; max-width: none; justify-content: flex-start; }
+}

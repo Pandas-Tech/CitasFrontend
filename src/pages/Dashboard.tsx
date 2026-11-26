@@ -259,6 +259,7 @@ export default function Dashboard() {
         <nav className="dn-nav" aria-label="Menú principal">
           <a href="#inicio">Inicio</a>
           <Link to="/servicios">Servicios</Link>
+          <Link to="/citas">Agenda de citas</Link>
           <a href="#promociones">Promociones</a>
           <a href="#disenos">Diseños</a>
           {esAdmin && <Link to="/gestion">Usuarios · Clientas · Empleados</Link>}
@@ -278,7 +279,10 @@ export default function Dashboard() {
             <h1>Un toque de belleza<br /><em>para cada día.</em></h1>
             <p className="dn-hero-descripcion">¡Hola, {usuario.nombre}! {subtitulos[usuario.rol] ?? 'Bienvenida a nuestro estudio.'}</p>
             <div className="dn-hero-acciones">
-              <a className="dn-boton-rosa" href="#promociones">Ver promociones <span aria-hidden="true">↗</span></a>
+              <Link className="dn-boton-rosa" to="/citas">
+                {esEmpleado ? 'Ver mi agenda' : 'Agendar cita'} <span aria-hidden="true">↗</span>
+              </Link>
+              <a className="dn-boton-linea" href="#promociones">Ver promociones <span aria-hidden="true">↗</span></a>
               <a className="dn-boton-linea" href="#disenos">Nuestros diseños</a>
               <Link className="dn-boton-linea" to="/servicios">Catálogo de servicios</Link>
               {esAdmin && <Link className="dn-boton-linea" to="/gestion">Gestionar personas</Link>}

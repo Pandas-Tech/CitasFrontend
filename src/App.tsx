@@ -9,6 +9,7 @@ import GestionPersonas from './pages/GestionPersonas';
 import Servicios from './pages/Servicios';
 import ConfiguracionAgenda from './pages/ConfiguracionAgenda';
 import Rendimiento from './pages/Rendimiento';
+import Citas from './pages/Citas';
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/servicios" element={<Servicios />} />
+        <Route path="/citas" element={<Citas />} />
         {/* El componente y la API limitan el acceso a ADMIN y EMPLEADO. */}
         <Route path="/rendimiento" element={<Rendimiento />} />
         <Route element={<AdminRoute />}>
