@@ -68,3 +68,15 @@ export interface HorarioDisponible {
   inicio: string;
   fin: string;
 }
+
+
+// Jornada diaria sin filtrar por servicio. Todas las horas ya vienen en la zona del salón.
+export interface IntervaloJornada { inicio: string; fin: string; }
+export interface TurnoJornada extends IntervaloJornada { id_horario: number; }
+export interface CitaJornada extends IntervaloJornada {
+  id_cita: number; servicio: string; estado: string;
+}
+export interface BloqueoJornada extends IntervaloJornada { id_bloqueo: number; motivo: string; }
+export interface JornadaEmpleado {
+  fecha: string; turnos: TurnoJornada[]; citas: CitaJornada[]; bloqueos: BloqueoJornada[];
+}

@@ -7,10 +7,10 @@ import logo from '../assets/images/logo-dary-nails.png';
 import {
   obtenerCatalogosAgenda, obtenerAsignaciones, guardarAsignaciones,
   obtenerHorarios, crearHorariosRango, editarHorario, cambiarEstadoHorario,
-  obtenerBloqueos, crearBloqueo, eliminarBloqueo, obtenerDisponibilidad,
+  obtenerBloqueos, crearBloqueo, eliminarBloqueo, obtenerJornadaEmpleado,
 } from '../api/configuracionAgenda';
 import type {
-  BloqueoAgenda, CatalogosAgenda, DatosHorario, HorarioDisponible,
+  BloqueoAgenda, CatalogosAgenda, DatosHorario, JornadaEmpleado, TurnoJornada, CitaJornada, BloqueoJornada,
   HorarioLaboral,
 } from '../types/configuracionAgenda';
 import '../assets/css/ConfiguracionAgenda.css';
@@ -28,9 +28,71 @@ const extraerMensaje = (error: unknown) =>
 const pesoMoneda = (valor: string | number) =>
   new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(Number(valor));
 
-const soloHora = (iso: string) => new Date(iso).toLocaleTimeString('es-MX', {
-  timeZone: 'America/Mexico_City', hour: '2-digit', minute: '2-digit', hour12: true,
-});
+// La API ya devuelve horas del salón como HH:mm; no convertimos a la zona del navegador.
+const aMinutos = (hora: string) => {
+  const [h, m] = hora.split(':').map(Number);
+  return h * 60 + m;
+};
+const aHora = (minutos: number) => {
+  const h = Math.floor(minutos / 60);
+  const m = minutos % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+};
+const duracion = (minutos: number) => {
+  const horas = Math.floor(minutos / 60);
+  const resto = minutos % 60;
+  return [horas ? `${horas} h` : '', resto ? `${resto} min` : ''].filter(Boolean).join(' ') || '0 min';
+};
+
+type Tramo = {
+  inicio: number; fin: number; tipo: 'libre' | 'ocupada' | 'bloqueada';
+  cita?: CitaJornada; bloqueo?: BloqueoJornada;
+};
+type TurnoConTramos = { turno: TurnoJornada; tramos: Tramo[] };
+
+// Se calcula sobre turnos activos; los huecos entre turnos no cuentan como libres.
+const armarJornada = (jornada: JornadaEmpleado) => {
+  let total = 0; let ocupados = 0; let bloqueados = 0;
+  const idsCitas = new Set<number>();
+  const turnos: TurnoConTramos[] = jornada.turnos.map((turno) => {
+    const inicio = aMinutos(turno.inicio);
+    const fin = aMinutos(turno.fin);
+    const limites = new Set([inicio, fin]);
+    for (const evento of [...jornada.citas, ...jornada.bloqueos]) {
+      const desde = Math.max(inicio, aMinutos(evento.inicio));
+      const hasta = Math.min(fin, aMinutos(evento.fin));
+      if (desde < hasta) { limites.add(desde); limites.add(hasta); }
+    }
+    const cortes = [...limites].sort((a, b) => a - b);
+    const tramos: Tramo[] = [];
+    total += fin - inicio;
+    for (let i = 0; i < cortes.length - 1; i++) {
+      const desde = cortes[i], hasta = cortes[i + 1];
+      if (desde >= hasta) continue;
+      const cita = jornada.citas.find((c) => aMinutos(c.inicio) < hasta && aMinutos(c.fin) > desde);
+      const bloqueo = !cita ? jornada.bloqueos.find((b) => aMinutos(b.inicio) < hasta && aMinutos(b.fin) > desde) : undefined;
+      if (cita) { ocupados += hasta - desde; idsCitas.add(cita.id_cita); }
+      else if (bloqueo) bloqueados += hasta - desde;
+      const tipo = cita ? 'ocupada' : bloqueo ? 'bloqueada' : 'libre';
+      const previo = tramos[tramos.length - 1];
+      if (previo && previo.tipo === tipo && previo.cita?.id_cita === cita?.id_cita &&
+          previo.bloqueo?.id_bloqueo === bloqueo?.id_bloqueo && previo.fin === desde) {
+        previo.fin = hasta;
+      } else tramos.push({ inicio: desde, fin: hasta, tipo, cita, bloqueo });
+    }
+    return { turno, tramos };
+  });
+  return { turnos, total, ocupados, bloqueados, libres: total - ocupados - bloqueados,
+    citas: idsCitas.size, porcentaje: total ? Math.round(ocupados * 100 / total) : 0 };
+};
+
+const fechaHoySalon = () => {
+  const partes = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(new Date());
+  const valor = (tipo: Intl.DateTimeFormatPartTypes) => partes.find((p) => p.type === tipo)?.value ?? '';
+  return `${valor('year')}-${valor('month')}-${valor('day')}`;
+};
 
 const fechaLegible = (valor: string) => {
   if (!valor) return '—';
@@ -52,9 +114,8 @@ export default function ConfiguracionAgenda() {
   const [diaHasta, setDiaHasta] = useState(5);
   const [editandoHorario, setEditandoHorario] = useState<number | null>(null);
   const [formBloqueo, setFormBloqueo] = useState({ ...bloqueInicial });
-  const [consultaServicio, setConsultaServicio] = useState(0);
-  const [consultaFecha, setConsultaFecha] = useState('');
-  const [espacios, setEspacios] = useState<HorarioDisponible[] | null>(null);
+  const [consultaFecha, setConsultaFecha] = useState(fechaHoySalon);
+  const [jornada, setJornada] = useState<JornadaEmpleado | null>(null);
   const [cargando, setCargando] = useState(true);
   const [cargandoEmpleado, setCargandoEmpleado] = useState(false);
   const [procesando, setProcesando] = useState(false);
@@ -68,7 +129,6 @@ export default function ConfiguracionAgenda() {
         if (!vigente) return;
         setCatalogos(datos);
         if (datos.empleados.length > 0) setEmpleadoId(datos.empleados[0].id_empleado);
-        if (datos.servicios.length > 0) setConsultaServicio(datos.servicios[0].id_servicio);
       })
       .catch((err: unknown) => { if (vigente) setError(extraerMensaje(err)); })
       .finally(() => { if (vigente) setCargando(false); });
@@ -81,7 +141,7 @@ export default function ConfiguracionAgenda() {
     setCargandoEmpleado(true);
     setError('');
     setMensaje('');
-    setEspacios(null);
+    setJornada(null);
     setEditandoHorario(null);
     setFormHorario({ ...horarioInicial });
     setDiaDesde(1); setDiaHasta(5);
@@ -103,6 +163,8 @@ export default function ConfiguracionAgenda() {
     const empleado = catalogos.empleados.find((item) => item.id_empleado === empleadoId);
     return empleado ? `${empleado.nombre} ${empleado.apellido || ''}`.trim() : '';
   }, [empleadoId, catalogos.empleados]);
+
+  const resumenJornada = useMemo(() => jornada ? armarJornada(jornada) : null, [jornada]);
 
   const cambiosAsignaciones = [...asignaciones].sort((a, b) => a - b).join(',') !==
     [...guardadas].sort((a, b) => a - b).join(',');
@@ -202,12 +264,11 @@ export default function ConfiguracionAgenda() {
     finally { setProcesando(false); }
   };
 
-  const consultarEspacios = async (evento: FormEvent<HTMLFormElement>) => {
+  const consultarJornada = async (evento: FormEvent<HTMLFormElement>) => {
     evento.preventDefault();
-    setProcesando(true); setError(''); setMensaje(''); setEspacios(null);
+    setProcesando(true); setError(''); setMensaje(''); setJornada(null);
     try {
-      const respuesta = await obtenerDisponibilidad(empleadoId, consultaServicio, consultaFecha);
-      setEspacios(respuesta);
+      setJornada(await obtenerJornadaEmpleado(empleadoId, consultaFecha));
     } catch (err: unknown) { setError(extraerMensaje(err)); }
     finally { setProcesando(false); }
   };
@@ -417,28 +478,79 @@ export default function ConfiguracionAgenda() {
 
             {pestana === 'disponibilidad' && (
               <section className="ca-tarjeta">
-                <p className="ca-kicker">COMPROBACIÓN DE AGENDA</p><h2>Espacios disponibles de {nombreEmpleado}</h2>
-                <p className="ca-texto">Este panel consulta la función PL/pgSQL que ya construimos, sin crear todavía reservaciones.</p>
-                <form className="ca-consulta" onSubmit={(e) => { void consultarEspacios(e); }}>
-                  <div><label htmlFor="ca-consulta-servicio">Servicio</label>
-                    <select id="ca-consulta-servicio" value={consultaServicio}
-                      onChange={(e) => { setConsultaServicio(Number(e.target.value)); setEspacios(null); }} required>
-                      {catalogos.servicios.map((s) => <option key={s.id_servicio} value={s.id_servicio}>{s.descripcion}</option>)}
-                    </select></div>
+                <p className="ca-kicker">OCUPACIÓN Y DISPONIBILIDAD POR EMPLEADA</p>
+                <h2>Jornada de {nombreEmpleado}</h2>
+                <p className="ca-texto">Consulta todas las citas de la empleada, sin seleccionar un servicio.
+                  Pasa el cursor sobre una franja (o tócala para enfocarla) y verás el servicio reservado.
+                </p>
+                <form className="ca-consulta ca-consulta-jornada" onSubmit={(e) => { void consultarJornada(e); }}>
                   <div><label htmlFor="ca-consulta-fecha">Fecha</label>
                     <input id="ca-consulta-fecha" type="date" required value={consultaFecha}
-                      onChange={(e) => { setConsultaFecha(e.target.value); setEspacios(null); }} /></div>
-                  <button className="ca-boton" type="submit" disabled={procesando || !consultaServicio}>Consultar horarios</button>
+                      onChange={(e) => { setConsultaFecha(e.target.value); setJornada(null); }} /></div>
+                  <button className="ca-boton" type="submit" disabled={procesando}>
+                    {procesando ? 'Consultando…' : 'Consultar jornada'}
+                  </button>
                 </form>
-                {espacios && (
-                  <div className="ca-resultados">
-                    <h3>{espacios.length} espacios disponibles</h3>
-                    {espacios.length ? (
-                      <div className="ca-slots">{espacios.map((s) => (
-                        <span className="ca-slot" key={s.inicio}>
-                          {soloHora(s.inicio)} – {soloHora(s.fin)}</span>
-                      ))}</div>
-                    ) : <p className="ca-vacio">No hay espacios. Revisa los servicios asignados, el día laboral y los bloqueos.</p>}
+                {resumenJornada && (
+                  <div className="ca-resultados ca-jornada-resultados">
+                    <div className="ca-jornada-metricas">
+                      <div><small>Jornada laboral</small><strong>{duracion(resumenJornada.total)}</strong></div>
+                      <div><small>Reservado</small><strong>{duracion(resumenJornada.ocupados)}</strong></div>
+                      <div><small>Libre</small><strong>{duracion(resumenJornada.libres)}</strong></div>
+                      <div><small>Bloqueado</small><strong>{duracion(resumenJornada.bloqueados)}</strong></div>
+                      <div><small>Ocupación por citas</small><strong>{resumenJornada.porcentaje}%</strong></div>
+                      <div><small>Citas</small><strong>{resumenJornada.citas}</strong></div>
+                    </div>
+                    <div className="ca-jornada-leyenda">
+                      <span><i className="ca-leyenda-libre" /> Libre</span>
+                      <span><i className="ca-leyenda-ocupada" /> Reservada</span>
+                      <span><i className="ca-leyenda-bloqueada" /> Bloqueada</span>
+                    </div>
+                    {resumenJornada.turnos.length === 0 ? (
+                      <p className="ca-vacio">Esta empleada no tiene turno activo en la fecha seleccionada.</p>
+                    ) : (
+                      <div className="ca-jornada-turnos">
+                        {resumenJornada.turnos.map(({ turno, tramos }) => (
+                          <div className="ca-jornada-turno" key={turno.id_horario}>
+                            <div className="ca-jornada-turno-head">
+                              <strong>{turno.inicio} – {turno.fin}</strong>
+                              <small>Turno laboral</small>
+                            </div>
+                            <div className="ca-jornada-barra">
+                              {tramos.map((tramo) => {
+                                const titulo = tramo.cita
+                                  ? `Cita #${tramo.cita.id_cita} · ${tramo.cita.servicio} · ${tramo.cita.estado} · ${aHora(tramo.inicio)}–${aHora(tramo.fin)}`
+                                  : tramo.bloqueo
+                                  ? `Bloqueo: ${tramo.bloqueo.motivo} · ${aHora(tramo.inicio)}–${aHora(tramo.fin)}`
+                                  : `Disponible · ${aHora(tramo.inicio)}–${aHora(tramo.fin)}`;
+                                return (
+                                  <div className={`ca-jornada-tramo ca-jornada-${tramo.tipo}`}
+                                    key={`${turno.id_horario}-${tramo.inicio}-${tramo.fin}`}
+                                    style={{ flexGrow: tramo.fin - tramo.inicio }}
+                                    tabIndex={0} title={titulo} aria-label={titulo}>
+                                    {tramo.fin - tramo.inicio >= 45 && (
+                                      <span className="ca-jornada-tramo-label">
+                                        {tramo.cita?.servicio ?? (tramo.bloqueo ? 'Bloqueado' : 'Libre')}
+                                      </span>
+                                    )}
+                                    <span className="ca-jornada-tooltip" aria-hidden="true">
+                                      <strong>{tramo.cita?.servicio ?? (tramo.bloqueo ? 'Horario bloqueado' : 'Disponible')}</strong>
+                                      <small>{aHora(tramo.inicio)} – {aHora(tramo.fin)}</small>
+                                      {tramo.cita && <small>{tramo.cita.estado} · Cita #{tramo.cita.id_cita}</small>}
+                                      {tramo.bloqueo && <small>{tramo.bloqueo.motivo}</small>}
+                                    </span>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                            <div className="ca-jornada-eje"><span>{turno.inicio}</span><span>{turno.fin}</span></div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    <p className="ca-ayuda">Los espacios libres se calculan dentro de los turnos activos, descontando citas y bloqueos.
+                      Los huecos entre turnos no cuentan como tiempo disponible.
+                    </p>
                   </div>
                 )}
               </section>

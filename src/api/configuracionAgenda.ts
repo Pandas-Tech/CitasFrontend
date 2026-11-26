@@ -1,7 +1,7 @@
 import api from './api';
 import type {
   BloqueoAgenda, CatalogosAgenda, DatosBloqueo, DatosHorario, DatosRangoHorario, ResultadoRangoHorario,
-  HorarioDisponible, HorarioLaboral,
+  HorarioDisponible, HorarioLaboral, JornadaEmpleado,
 } from '../types/configuracionAgenda';
 
 const BASE = '/configuracion-agenda';
@@ -65,4 +65,12 @@ export const obtenerDisponibilidad = async (idEmpleado: number, idServicio: numb
     params: { id_empleado: idEmpleado, id_servicio: idServicio, fecha },
   });
   return data.horarios;
+};
+
+
+export const obtenerJornadaEmpleado = async (idEmpleado: number, fecha: string): Promise<JornadaEmpleado> => {
+  const { data } = await api.get<JornadaEmpleado>(`${BASE}/empleados/${idEmpleado}/jornada`, {
+    params: { fecha },
+  });
+  return data;
 };

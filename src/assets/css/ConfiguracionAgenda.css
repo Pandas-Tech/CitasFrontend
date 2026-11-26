@@ -149,3 +149,38 @@ html[data-theme='dark'] .ca-pestanas button.ca-activa { background: #b94176; col
   font-size: 12px;
   line-height: 1.5;
 }
+
+
+/* Jornada visual por empleada: tooltip al pasar el cursor o enfocar la franja. */
+.ca-consulta-jornada { grid-template-columns: minmax(190px, 1fr) auto; max-width: 520px; }
+.ca-jornada-metricas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+.ca-jornada-metricas > div { background: var(--ca-campo); border: 1px solid var(--ca-borde); border-radius: 11px; padding: 13px; }
+.ca-jornada-metricas small, .ca-jornada-metricas strong { display: block; }
+.ca-jornada-metricas small { color: var(--ca-secundario); font-size: 11px; margin-bottom: 8px; }
+.ca-jornada-metricas strong { font-size: 22px; font-family: 'Playfair Display', Georgia, serif; color: var(--ca-texto); }
+.ca-jornada-leyenda { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--ca-secundario); margin-bottom: 17px; }
+.ca-jornada-leyenda > span { display: inline-flex; gap: 6px; align-items: center; }
+.ca-jornada-leyenda i { width: 11px; height: 11px; border-radius: 4px; display: inline-block; }
+.ca-leyenda-libre { background: #6aa98c; }
+.ca-leyenda-ocupada { background: #ce5283; }
+.ca-leyenda-bloqueada { background: #b4a1b7; }
+.ca-jornada-turnos { display: grid; gap: 18px; padding-bottom: 10px; }
+.ca-jornada-turno-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 8px; }
+.ca-jornada-turno-head small { color: var(--ca-secundario); }
+.ca-jornada-barra { display: flex; gap: 2px; min-height: 62px; border: 1px solid var(--ca-borde); border-radius: 11px; background: var(--ca-campo); padding: 3px; }
+.ca-jornada-tramo { position: relative; min-width: 0; flex-basis: 0; border-radius: 6px; color: #fff; display: flex; align-items: center; justify-content: center; padding: 5px; cursor: help; outline-offset: 3px; }
+.ca-jornada-tramo:focus-visible { outline: 2px solid var(--ca-acento); }
+.ca-jornada-libre { background: #50866d; }
+.ca-jornada-ocupada { background: #c34479; }
+.ca-jornada-bloqueada { background: #797087; }
+.ca-jornada-tramo-label { font-size: 11px; font-weight: 800; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; width: 100%; }
+.ca-jornada-tooltip { position: absolute; visibility: hidden; opacity: 0; pointer-events: none; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: #322631; color: #fff; border: 1px solid #a77890; border-radius: 11px; z-index: 15; min-width: 185px; max-width: min(290px, 90vw); padding: 12px; box-shadow: 0 9px 23px rgba(0,0,0,.25); text-align: left; transition: opacity .15s; }
+.ca-jornada-tooltip strong, .ca-jornada-tooltip small { display: block; white-space: normal; overflow-wrap: anywhere; }
+.ca-jornada-tooltip strong { font-size: 12px; margin-bottom: 5px; }
+.ca-jornada-tooltip small { color: #ead0de; font-size: 11px; margin-top: 3px; }
+.ca-jornada-tramo:hover .ca-jornada-tooltip, .ca-jornada-tramo:focus-visible .ca-jornada-tooltip { visibility: visible; opacity: 1; }
+.ca-jornada-eje { display: flex; justify-content: space-between; margin-top: 6px; color: var(--ca-secundario); font-size: 11px; }
+html[data-theme='dark'] .ca-jornada-libre { background: #477d64; }
+html[data-theme='dark'] .ca-jornada-ocupada { background: #ae366e; }
+html[data-theme='dark'] .ca-jornada-bloqueada { background: #74677f; }
+@media(max-width: 650px) { .ca-jornada-metricas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ca-consulta-jornada { grid-template-columns: 1fr; } .ca-jornada-barra { min-height: 54px; } .ca-jornada-tramo-label { font-size: 9px; } }
