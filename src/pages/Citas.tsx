@@ -13,6 +13,7 @@ import type {
   ServicioCita, EmpleadaCita, ClienteCita, HorarioCita, Cita,
 } from '../types/citas';
 import '../assets/css/Citas.css';
+import '../assets/css/Tickets.css';
 
 const ZONA = 'America/Mexico_City'; // Debe coincidir con agenda.fn_zona_horaria().
 const formatoFecha = new Intl.DateTimeFormat('en-CA', {
@@ -232,6 +233,7 @@ export default function Citas() {
           <Link to="/dashboard">← Dashboard</Link>
           {esAdmin && <Link to="/configuracion-agenda">Equipo</Link>}
           {(esAdmin || esEmpleado) && <Link to="/rendimiento">Rendimiento</Link>}
+          {(esAdmin || esEmpleado) && <Link to="/scanner-citas">Escáner QR</Link>}
           <button type="button" onClick={logout}>Salir</button>
         </nav>
       </header>
@@ -352,7 +354,7 @@ export default function Citas() {
               </button>
               {editando && <button type="button" className="rs-secundario" onClick={limpiarFormulario}>Salir de reprogramación</button>}
             </div>
-            <p className="rs-ayuda">Al reservar se crea una cita PENDIENTE. El ticket QR se agregará en el siguiente módulo.</p>
+            <p className="rs-ayuda">Al reservar recibirás un ticket QR. Al escanearlo el día de tu cita, la manicurista confirma tu llegada e inicia el servicio.</p>
           </form>
         )}
 
@@ -386,6 +388,8 @@ export default function Citas() {
                 <div className="rs-cita-botones">
                   {cita.estado === 'PENDIENTE' && (esAdmin || esEmpleado) &&
                     <button type="button" disabled={guardando} onClick={() => void ejecutarConfirmacion(cita.id_cita)}>Confirmar</button>}
+                  {['PENDIENTE', 'CONFIRMADA', 'EN_PROCESO', 'COMPLETADA'].includes(cita.estado) &&
+                    <Link className="rs-cita-ticket" to={`/tickets/cita/${cita.id_cita}`}>🎟 Ver ticket QR</Link>}
                   {puedeReservar && citaPuedeCambiar(cita) && <>
                     <button type="button" disabled={guardando} onClick={() => iniciarReprogramacion(cita)}>Reprogramar</button>
                     <button type="button" disabled={guardando} onClick={() => {

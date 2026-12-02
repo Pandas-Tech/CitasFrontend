@@ -1,5 +1,3 @@
-// Versión de referencia con la ruta nueva.
-// Si ya personalizaste App.tsx, agrega solamente el import y el Route de Rendimiento.
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
@@ -10,6 +8,8 @@ import Servicios from './pages/Servicios';
 import ConfiguracionAgenda from './pages/ConfiguracionAgenda';
 import Rendimiento from './pages/Rendimiento';
 import Citas from './pages/Citas';
+import TicketCita from './pages/TicketCita';
+import EscanerCitas from './pages/EscanerCitas';
 
 export default function App() {
   return (
@@ -19,6 +19,8 @@ export default function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/servicios" element={<Servicios />} />
         <Route path="/citas" element={<Citas />} />
+        <Route path="/tickets/cita/:id_cita" element={<TicketCita />} />
+        <Route path="/scanner-citas" element={<EscanerCitas />} />
         {/* El componente y la API limitan el acceso a ADMIN y EMPLEADO. */}
         <Route path="/rendimiento" element={<Rendimiento />} />
         <Route element={<AdminRoute />}>

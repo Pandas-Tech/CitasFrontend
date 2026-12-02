@@ -1,0 +1,352 @@
+/* Estilos de ambas versiones usados en Dary Nails. */
+.dn-ticket-layout {
+  min-height: 100vh;
+  background: var(--page-bg, #fffaf9);
+  color: var(--ink, #352b33);
+}
+.dn-ticket-header {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1rem 1.5rem; border-bottom: 1px solid var(--border, #eedce2);
+  background: rgba(255,255,255,.02);
+}
+.dn-ticket-brand { display:flex; align-items:center; gap:.9rem; text-decoration:none; }
+.dn-ticket-brand img { width:56px; height:56px; object-fit:cover; border-radius:999px; }
+.dn-ticket-brand span { display:flex; flex-direction:column; line-height:1.1; }
+.dn-ticket-brand strong { font-family:'Playfair Display', serif; font-size:1.8rem; }
+.dn-ticket-brand small { font-size:.74rem; letter-spacing:.14em; color:var(--pink,#db4d7f); }
+.dn-ticket-actions-top { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; }
+.dn-ticket-actions-top a,
+.dn-ticket-actions-top button,
+.dn-ticket-buttons button,
+.dn-scanner-card button {
+  border:1px solid var(--border,#eedce2); background:transparent; color:inherit;
+  padding:.8rem 1rem; border-radius:16px; text-decoration:none; font-weight:600;
+}
+.dn-ticket-actions-top button,
+.dn-ticket-buttons button:last-child,
+.dn-scanner-card button {
+  background: var(--pink,#db4d7f); color:#fff; border-color: transparent;
+}
+.dn-ticket-page { width:min(1080px, calc(100% - 2rem)); margin: 0 auto; padding:2rem 0 3rem; }
+.dn-ticket-intro h1 { margin:.3rem 0 0; font-size: clamp(2.3rem, 5vw, 4rem); font-family:'Playfair Display', serif; }
+.dn-ticket-intro h1 em { color: var(--pink,#db4d7f); font-style: italic; }
+.dn-ticket-kicker { font-size:.8rem; letter-spacing:.2em; font-weight:800; color:var(--pink,#db4d7f); }
+.dn-ticket-card, .dn-scanner-card, .dn-scan-result {
+  margin-top:1.5rem; background: rgba(255,255,255,.03); border:1px solid var(--border,#eedce2);
+  border-radius: 22px; padding: 1.5rem; box-shadow: 0 18px 40px rgba(20, 12, 26, .06);
+}
+.dn-ticket-card { display:grid; grid-template-columns: 1.35fr .9fr; gap:1.6rem; }
+.dn-ticket-logo-block { display:flex; align-items:center; gap:1rem; }
+.dn-ticket-logo-block img { width:64px; height:64px; border-radius:18px; }
+.dn-ticket-logo-block strong { font-family:'Playfair Display', serif; font-size:1.5rem; display:block; }
+.dn-ticket-meta { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0; }
+.dn-ticket-meta span { background: var(--blush,#fff2f5); color:var(--pink-ink,#b83868); padding:.45rem .8rem; border-radius:999px; font-size:.85rem; font-weight:700; }
+.dn-ticket-left h2 { margin:.7rem 0 1rem; font-family:'Playfair Display', serif; font-size:2rem; }
+.dn-ticket-left ul { list-style:none; padding:0; margin:0; display:grid; gap:.55rem; }
+.dn-ticket-note { margin-top:1rem; color: var(--muted,#847580); }
+.dn-ticket-footer-meta { display:grid; gap:.35rem; margin-top:1rem; color: var(--muted,#847580); }
+.dn-ticket-right { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:1rem; }
+.dn-ticket-qr-box { background:#fff; padding:1rem; border-radius:18px; }
+.dn-ticket-token { text-align:center; max-width:100%; overflow:auto; font-size:.9rem; padding:.7rem 1rem; border-radius:14px; background:rgba(255,255,255,.03); }
+.dn-ticket-buttons { display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; }
+.dn-ticket-ok, .dn-ticket-error, .dn-ticket-loading {
+  margin-top:1rem; padding: .95rem 1rem; border-radius: 16px; border:1px solid;
+}
+.dn-ticket-ok { background:#1d593a1f; border-color:#2b9b62; color:#d6ffe8; }
+.dn-ticket-error { background:#6c1d311f; border-color:#d9557a; color:#ffd9e5; }
+.dn-scanner-grid { display:grid; grid-template-columns: 1.25fr .95fr; gap:1.2rem; margin-top:1.5rem; }
+.dn-scanner-card h2, .dn-scan-result h2 { margin-top:0; font-family:'Playfair Display', serif; font-size:2rem; }
+.dn-scanner-card label { display:grid; gap:.5rem; font-weight:600; }
+.dn-scanner-card input {
+  padding:.95rem 1rem; border-radius:14px; border:1px solid var(--border,#eedce2);
+  background: transparent; color: inherit;
+}
+.dn-qr-reader { min-height: 340px; }
+.dn-scan-result-grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:1rem; }
+.dn-scan-result-grid div { padding:.9rem 1rem; border-radius:16px; border:1px solid var(--border,#eedce2); background:rgba(255,255,255,.03); }
+.dn-scan-result-grid small { display:block; color:var(--muted,#847580); margin-bottom:.25rem; }
+.dn-scan-result-grid strong { font-size:1rem; }
+@media (max-width: 920px) {
+  .dn-ticket-card, .dn-scanner-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .dn-ticket-header { flex-direction:column; align-items:flex-start; }
+  .dn-ticket-page { width:min(100% - 1rem, 1080px); }
+  .dn-ticket-brand strong { font-size:1.45rem; }
+  .dn-ticket-intro h1 { font-size: 2.35rem; }
+  .dn-scan-result-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  .dn-ticket-header, .dn-ticket-buttons { display:none !important; }
+  .dn-ticket-page { width:100%; padding:0; }
+  .dn-ticket-card { box-shadow:none; border:1px solid #ccc; }
+}
+
+/* Versión tq-* (actualizada) */
+/* Dary Nails — Tickets QR. Usa las variables de tema ya existentes. */
+.tq-pagina { min-height:100vh; background:var(--cream,#fffaf7); color:var(--ink,#352b33); font-family:'DM Sans',sans-serif; }
+.tq-header { display:flex; align-items:center; justify-content:space-between; gap:15px; flex-wrap:wrap; padding:12px clamp(16px,4vw,50px); border-bottom:1px solid var(--border,#eedce2); background:var(--cream,#fffaf7); }
+.tq-marca { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.tq-marca img { width:55px; height:55px; background:white; border-radius:50%; object-fit:contain; }
+.tq-marca strong { display:block; font:700 22px 'Playfair Display',Georgia,serif; }
+.tq-marca small { display:block; color:var(--pink,#db4d7f); font-size:9px; letter-spacing:.12em; font-weight:800; }
+.tq-nav,.tq-acciones { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.tq-nav > a,.tq-nav > button:not(.dn-theme-toggle),.tq-acciones > button,.tq-acciones > a {
+  background:transparent; border:1px solid var(--border,#eedce2); border-radius:10px; padding:10px 14px;
+  color:var(--ink,#352b33); text-decoration:none; font:700 12px 'DM Sans',sans-serif; cursor:pointer;
+}
+.tq-acciones > button:first-child { background:#c54478; border-color:#c54478; color:white; }
+.tq-acciones > button:disabled { opacity:.55; cursor:not-allowed; }
+.tq-contenedor { max-width:1120px; padding:38px 22px 80px; margin:auto; }
+.tq-eyebrow { font-size:11px; font-weight:800; letter-spacing:.16em; color:var(--pink,#db4d7f); }
+.tq-contenedor > h1 { font:600 clamp(32px,4vw,52px) 'Playfair Display',Georgia,serif; margin:10px 0; }
+.tq-contenedor > h1 em { color:var(--pink,#db4d7f); }
+.tq-subtitulo,.tq-nota,.tq-ayuda { color:var(--muted,#847580); line-height:1.6; font-size:13px; }
+.tq-ticket,.tq-panel { border:1px solid var(--border,#eedce2); border-radius:20px; padding:clamp(18px,3vw,32px); background:var(--cream,#fffaf7); box-shadow:0 12px 35px #4e24310c; }
+.tq-ticket { display:grid; grid-template-columns:1.35fr .9fr; gap:28px; margin-top:25px; }
+.tq-ticket-marca { display:flex; align-items:center; gap:12px; }
+.tq-ticket-marca img { width:65px; height:65px; background:white; border-radius:50%; }
+.tq-ticket-marca strong { display:block; font:700 26px 'Playfair Display',Georgia,serif; }
+.tq-ticket-marca small { display:block; color:var(--muted,#847580); }
+.tq-chips { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+.tq-chips span { border:1px solid var(--border,#eedce2); background:var(--blush,#fff2f5); border-radius:999px; padding:7px 11px; color:var(--pink-ink,#b83868); font-size:12px; font-weight:800; }
+.tq-ticket-info h2,.tq-panel h2 { font:600 29px 'Playfair Display',Georgia,serif; margin:8px 0 20px; }
+.tq-datos { display:grid; gap:12px; margin:0; }
+.tq-datos div { display:grid; grid-template-columns:120px 1fr; gap:12px; }
+.tq-datos dt { color:var(--muted,#847580); font-size:12px; }
+.tq-datos dd { margin:0; font-weight:700; font-size:13px; }
+.tq-ticket-codigo { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; text-align:center; }
+.tq-qr-fondo { border:1px solid #e8d3dc; border-radius:16px; background:white; padding:12px; }
+.tq-qr-fondo svg { display:block; max-width:100%; height:auto; }
+.tq-ticket-codigo small { color:var(--muted,#847580); font-size:12px; }
+.tq-usado,.tq-exito,.tq-error,.tq-aviso { padding:13px 16px; border:1px solid; border-radius:12px; font-size:13px; }
+.tq-usado,.tq-exito { color:#216746; background:#ebfff0; border-color:#b2e7c5; }
+.tq-error { color:#9c2857; background:#fff0f6; border-color:#eab8cd; }
+.tq-aviso { color:var(--muted,#847580); border-color:var(--border,#eedce2); }
+.tq-lector-grid { display:grid; grid-template-columns:1.15fr 1fr; gap:18px; margin-top:24px; }
+.tq-panel { min-width:0; }
+.tq-panel label { font-weight:700; font-size:13px; display:block; margin-bottom:8px; }
+.tq-panel input { width:100%; border:1px solid var(--border,#eedce2); padding:13px; border-radius:11px; background:var(--cream,#fffaf7); color:var(--ink,#352b33); margin-bottom:15px; }
+#tq-lector { overflow:hidden; width:100%; }
+#tq-lector video { max-width:100%; }
+.tq-resultado { margin-top:20px; }
+.tq-resultado-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.tq-resultado-grid div { padding:12px; border:1px solid var(--border,#eedce2); border-radius:12px; }
+.tq-resultado-grid small { display:block; margin-bottom:5px; color:var(--muted,#847580); }
+.tq-resultado-grid strong { font-size:13px; }
+.rs-cita-botones .rs-cita-ticket { display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--rs-borde,#eedce2); border-radius:9px; padding:9px 12px; color:var(--rs-rosa,#c54478); background:var(--rs-tarjeta,#fff); font:700 12px 'DM Sans',sans-serif; text-decoration:none; }
+html[data-theme='dark'] .tq-pagina,html[data-theme='dark'] .tq-header,html[data-theme='dark'] .tq-ticket,html[data-theme='dark'] .tq-panel { background:var(--dark-bg,#1b151d); color:var(--dark-text,#f7eaf0); }
+html[data-theme='dark'] .tq-ticket,html[data-theme='dark'] .tq-panel { background:var(--dark-surface,#2b222d); }
+html[data-theme='dark'] .tq-usado,html[data-theme='dark'] .tq-exito { color:#b6f3ce; background:#1c442e; border-color:#37704c; }
+html[data-theme='dark'] .tq-error { color:#ffbed1; background:#532a40; border-color:#8d4869; }
+@media(max-width:760px) { .tq-ticket,.tq-lector-grid { grid-template-columns:1fr; } .tq-resultado-grid { grid-template-columns:1fr; } .tq-datos div { grid-template-columns:100px 1fr; } }
+@media print { .tq-header,.tq-acciones { display:none!important; } .tq-ticket { box-shadow:none; } .tq-pagina { background:white; color:#352b33; } }
+
+.tq-token { max-width:100%; font-size:11px; overflow-wrap:anywhere; background:var(--blush,#fff2f5); border:1px solid var(--border,#eedce2); border-radius:8px; padding:9px 10px; color:var(--ink,#352b33); }
+
+
+
+/* =====================================================================
+   DARY NAILS · COMPATIBILIDAD DE TEMAS PARA TICKETS
+   Ambas versiones de los componentes de ticket y escáner:
+   dn-ticket-* (primera versión) y tq-* (versión corregida)
+   ThemeContext escribe data-theme="dark" / "light" en <html>.
+   No se depende de --page-bg, que no existe en el tema original.
+   ===================================================================== */
+
+/* Paleta aislada para que otras pantallas NO cambien. */
+.dn-ticket-layout,
+.tq-pagina {
+  --ticket-bg: #fffaf9;
+  --ticket-panel: #fff;
+  --ticket-panel-alt: #fff3f7;
+  --ticket-text: #352b33;
+  --ticket-muted: #755e6d;
+  --ticket-accent: #bc366a;
+  --ticket-border: #eed5df;
+  --ticket-field: #fff;
+  background: var(--ticket-bg);
+  color: var(--ticket-text);
+  min-height: 100vh;
+  transition: background-color .18s ease, color .18s ease;
+}
+html[data-theme='dark'] .dn-ticket-layout,
+html[data-theme='dark'] .tq-pagina {
+  --ticket-bg: #1b151d;
+  --ticket-panel: #2b222d;
+  --ticket-panel-alt: #382936;
+  --ticket-text: #f7eaf0;
+  --ticket-muted: #d5bfcb;
+  --ticket-accent: #ffa3c4;
+  --ticket-border: #604554;
+  --ticket-field: #352934;
+  background: var(--ticket-bg) !important;
+  color: var(--ticket-text) !important;
+}
+
+/* FONDOS Y TEXTOS: regla directa, no dependen de variables globales. */
+.dn-ticket-layout .dn-ticket-header,
+.tq-pagina .tq-header {
+  background: var(--ticket-panel);
+  color: var(--ticket-text);
+  border-color: var(--ticket-border);
+}
+.dn-ticket-layout .dn-ticket-card,
+.dn-ticket-layout .dn-scanner-card,
+.dn-ticket-layout .dn-scan-result,
+.tq-pagina .tq-ticket,
+.tq-pagina .tq-panel {
+  background: var(--ticket-panel);
+  color: var(--ticket-text);
+  border-color: var(--ticket-border);
+}
+.dn-ticket-layout .dn-ticket-intro h1,
+.dn-ticket-layout .dn-ticket-left h2,
+.dn-ticket-layout .dn-scanner-card h2,
+.dn-ticket-layout .dn-scan-result h2,
+.dn-ticket-layout .dn-ticket-brand strong,
+.dn-ticket-layout .dn-ticket-logo-block strong,
+.tq-pagina .tq-contenedor h1,
+.tq-pagina .tq-ticket-info h2,
+.tq-pagina .tq-panel h2,
+.tq-pagina .tq-marca strong,
+.tq-pagina .tq-ticket-marca strong {
+  color: var(--ticket-text);
+}
+.dn-ticket-layout .dn-ticket-intro h1 em,
+.tq-pagina .tq-contenedor h1 em,
+.dn-ticket-layout .dn-ticket-kicker,
+.tq-pagina .tq-eyebrow,
+.tq-pagina .tq-marca small {
+  color: var(--ticket-accent);
+}
+.dn-ticket-layout .dn-ticket-intro > p:not(.dn-ticket-kicker),
+.dn-ticket-layout .dn-ticket-note,
+.dn-ticket-layout .dn-ticket-footer-meta,
+.dn-ticket-layout .dn-ticket-left li,
+.dn-ticket-layout .dn-ticket-token,
+.dn-ticket-layout .dn-ticket-brand small,
+.dn-ticket-layout .dn-ticket-logo-block small,
+.dn-ticket-layout .dn-scan-result-grid small,
+.tq-pagina .tq-subtitulo,
+.tq-pagina .tq-nota,
+.tq-pagina .tq-ayuda,
+.tq-pagina .tq-datos dt,
+.tq-pagina .tq-ticket-codigo small,
+.tq-pagina .tq-ticket-marca small {
+  color: var(--ticket-muted);
+}
+.dn-ticket-layout .dn-ticket-left li strong,
+.dn-ticket-layout .dn-scan-result-grid strong,
+.tq-pagina .tq-datos dd,
+.tq-pagina .tq-resultado-grid strong {
+  color: var(--ticket-text);
+}
+.dn-ticket-layout .dn-ticket-actions-top a,
+.dn-ticket-layout .dn-ticket-actions-top button:not(.dn-theme-toggle),
+.dn-ticket-layout .dn-ticket-buttons button,
+.dn-ticket-layout .dn-scanner-card button,
+.tq-pagina .tq-nav > a,
+.tq-pagina .tq-nav > button:not(.dn-theme-toggle),
+.tq-pagina .tq-acciones > a,
+.tq-pagina .tq-acciones > button {
+  border-color: var(--ticket-border);
+  color: var(--ticket-text);
+  background: var(--ticket-panel-alt);
+}
+/* Los botones primarios tienen contraste tanto en tema claro como oscuro. */
+.dn-ticket-layout .dn-ticket-buttons button,
+.dn-ticket-layout .dn-scanner-card button,
+.tq-pagina .tq-acciones > button:first-child {
+  background: #c54478;
+  color: #fff;
+  border-color: #c54478;
+}
+.dn-ticket-layout .dn-scanner-card input,
+.tq-pagina .tq-panel input {
+  color: var(--ticket-text);
+  background: var(--ticket-field);
+  border-color: var(--ticket-border);
+}
+.dn-ticket-layout .dn-scanner-card input::placeholder,
+.tq-pagina .tq-panel input::placeholder { color: var(--ticket-muted); opacity: 1; }
+.dn-ticket-layout .dn-scan-result-grid > div,
+.tq-pagina .tq-resultado-grid > div {
+  background: var(--ticket-panel-alt);
+  border-color: var(--ticket-border);
+}
+.dn-ticket-layout .dn-ticket-token,
+.tq-pagina .tq-token {
+  background: var(--ticket-panel-alt);
+  border-color: var(--ticket-border);
+  color: var(--ticket-muted);
+}
+.tq-pagina .tq-chips span {
+  background: var(--ticket-panel-alt);
+  color: var(--ticket-accent);
+  border-color: var(--ticket-border);
+}
+/* El código QR DEBE tener fondo blanco y módulos oscuros en ambos temas. */
+.dn-ticket-layout .dn-ticket-qr-box,
+.tq-pagina .tq-qr-fondo {
+  background: #fff !important;
+  color: #111 !important;
+  border: 1px solid #e5d3dc;
+}
+/* Para que el logo conserve legibilidad en transparencias. */
+.dn-ticket-layout .dn-ticket-brand img,
+.dn-ticket-layout .dn-ticket-logo-block img,
+.tq-pagina .tq-marca img,
+.tq-pagina .tq-ticket-marca img {
+  background: #fff8fb;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+/* Mensajes en ambos temas. */
+.dn-ticket-layout .dn-ticket-ok,
+.tq-pagina .tq-usado,
+.tq-pagina .tq-exito { color:#185839; background:#e8faee; border-color:#98d8b0; }
+.dn-ticket-layout .dn-ticket-error,
+.tq-pagina .tq-error { color:#8e224c; background:#fff0f5; border-color:#e8afc3; }
+html[data-theme='dark'] .dn-ticket-layout .dn-ticket-ok,
+html[data-theme='dark'] .tq-pagina .tq-usado,
+html[data-theme='dark'] .tq-pagina .tq-exito {
+  color:#b9f1ce; background:#244637; border-color:#438060;
+}
+html[data-theme='dark'] .dn-ticket-layout .dn-ticket-error,
+html[data-theme='dark'] .tq-pagina .tq-error {
+  color:#ffd4e2; background:#55293b; border-color:#9f5674;
+}
+html[data-theme='dark'] .tq-pagina .tq-aviso { color: var(--ticket-muted); border-color: var(--ticket-border); }
+
+/* Controles propios del lector HTML5: legibles en tema oscuro. */
+html[data-theme='dark'] #tq-lector,
+html[data-theme='dark'] #dn-qr-reader { color: var(--ticket-text); }
+html[data-theme='dark'] #tq-lector a,
+html[data-theme='dark'] #dn-qr-reader a { color: var(--ticket-accent); }
+
+/* Impresión: ticket claro, legible y QR intacto aunque el usuario tenga tema oscuro. */
+@media print {
+  html[data-theme='dark'] .dn-ticket-layout,
+  html[data-theme='dark'] .tq-pagina,
+  .dn-ticket-layout,
+  .tq-pagina {
+    --ticket-bg:#fff;
+    --ticket-panel:#fff;
+    --ticket-panel-alt:#fff;
+    --ticket-text:#19141b;
+    --ticket-muted:#51464e;
+    --ticket-border:#d6c7ce;
+    --ticket-accent:#9b2f5e;
+    background:#fff !important;
+    color:#19141b !important;
+    print-color-adjust:exact;
+  }
+  .dn-ticket-layout .dn-ticket-card,
+  .tq-pagina .tq-ticket { box-shadow:none !important; border:1px solid #ccc; }
+  .dn-ticket-layout .dn-ticket-intro,
+  .tq-pagina .tq-contenedor > h1,
+  .tq-pagina .tq-subtitulo,
+  .tq-pagina .tq-eyebrow { display:none; }
+}
