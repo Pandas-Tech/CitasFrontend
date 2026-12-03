@@ -1,0 +1,189 @@
+/* DARY NAILS · Restitución del boleto ORIGINAL aprobado por la clienta.
+   Colores del boleto siempre crema/rosa. La página sí sigue el tema de la app.
+   Prefijo tf- aislado del escáner: Tickets.css permanece intacto. */
+.tf-pagina {
+  --tf-rosa: #c34a78;
+  --tf-tinta: #512b3a;
+  --tf-dorado: #c99b4a;
+  --tf-exterior: #fff5f6;
+  min-height: 100vh;
+  color: var(--ink, #352b33);
+  background: radial-gradient(circle at 15% 15%, #fff0f4, transparent 48%), #fff7f8;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+html[data-theme='dark'] .tf-pagina {
+  --tf-exterior: #1c151d;
+  color: #f7eaf0;
+  background: radial-gradient(ellipse at 12% 18%, #3b2636, transparent 47%), #1c151d;
+}
+.tf-header {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  padding:12px clamp(16px,3vw,40px); background:var(--cream, #fffaf7);
+  border-bottom:1px solid var(--border, #edd6de);
+}
+html[data-theme='dark'] .tf-header { background:#29212a; }
+.tf-nav-marca { display:flex; align-items:center; gap:9px; text-decoration:none; }
+.tf-nav-marca img { width:48px; height:48px; object-fit:contain; border-radius:50%; background:#fff8f8; }
+.tf-nav-marca span { display:grid; gap:2px; }
+.tf-nav-marca strong { font:700 22px 'Playfair Display',Georgia,serif; }
+.tf-nav-marca small { font:800 9px 'DM Sans',sans-serif; letter-spacing:.17em; color:#c24474; }
+.tf-nav { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.tf-nav a, .tf-nav button:not(.dn-theme-toggle) {
+  padding:9px 14px; border:1px solid var(--border,#ecd8e1); border-radius:12px;
+  color:inherit; font:700 12px 'DM Sans',sans-serif; background:transparent; text-decoration:none; cursor:pointer;
+}
+.tf-contenedor { max-width:1020px; margin:auto; padding:27px 18px 65px; }
+.tf-intro { margin:0 auto 21px; text-align:center; }
+.tf-eyebrow { font:800 11px 'DM Sans',sans-serif; letter-spacing:.22em; color:#d65686; }
+.tf-intro h1 { margin:9px 0; font:600 clamp(26px,3.8vw,42px) 'Playfair Display',Georgia,serif; }
+.tf-intro h1 em { color:#d65b88; }
+.tf-intro p { color:var(--muted,#847580); font-size:13px; }
+.tf-aviso, .tf-error { padding:13px 18px; border:1px solid #e7bcce; border-radius:14px; }
+.tf-error { color:#9e3159; background:#fff1f6; }
+
+/* Boleto original: flores acuareladas, MANO PEQUEÑA arriba a la derecha,
+   logo tipográfico CENTRADO y dos columnas con QR enmarcado. */
+.tf-ticket {
+  position:relative; isolation:isolate; overflow:hidden; color:#472637;
+  width:min(100%,900px); margin:0 auto;
+  border:3px solid #c59a4e; border-radius:58px 58px 34px 34px;
+  background:
+    radial-gradient(ellipse at 0% 0%, #ffe5e7 0%, transparent 38%),
+    radial-gradient(ellipse at 100% 90%, #fae2e4 0%, transparent 36%),
+    linear-gradient(120deg,#fff9f7,#fff0f1 60%,#fff9f7);
+  box-shadow:0 22px 72px #5b203b25, inset 0 0 0 3px #fff9f5, inset 0 0 0 6px #e6bec5;
+}
+.tf-ticket::before {
+  content:''; position:absolute; inset:11px; border:1px solid #edb2bf; border-radius:48px 48px 24px 24px;
+  pointer-events:none; z-index:0;
+}
+.tf-decoracion { position:absolute; z-index:1; pointer-events:none; user-select:none; display:block; }
+.tf-flores-arriba { width:250px; top:0px; left:0px; }
+.tf-mano-original { width:274px; top:52px; right:0px; }
+.tf-flores-abajo-izq { width:176px; bottom:5px; left:0; }
+.tf-flores-abajo-der { width:184px; bottom:0; right:0; }
+.tf-muesca { position:absolute; z-index:4; width:40px; height:54px; border:2px solid #c59a4e;
+  background:var(--tf-exterior); border-radius:50%; bottom:140px; }
+.tf-muesca-izq { left:-26px; }.tf-muesca-der { right:-26px; }
+.tf-ticket-interior { position:relative; z-index:2; padding:31px 45px 67px; }
+.tf-logo-centro { display:flex; flex-direction:column; justify-content:center; align-items:center;
+  gap:0; min-height:166px; margin:0 auto 8px; text-align:center; }
+.tf-flor-logo { width:52px; height:45px; color:#b84a70; }
+.tf-logo-centro strong { font:italic 600 clamp(38px,5.3vw,62px)/.99 'Playfair Display',Georgia,serif;
+  letter-spacing:-.055em; color:#542338; }
+.tf-logo-centro small { display:flex; align-items:center; justify-content:center; gap:15px;
+  font:800 11px 'DM Sans',sans-serif; letter-spacing:.37em; margin-top:14px; color:#712b46; }
+.tf-logo-centro small i { width:28px; height:2px; background:#d7ae6a; display:inline-block; }
+.tf-cintillo { display:flex; align-items:center; justify-content:center; gap:17px;
+  width:min(475px,73%); padding:14px 20px; min-height:66px; margin:0 auto 26px;
+  border:1px solid #b33e6b; border-radius:999px;
+  background:linear-gradient(110deg,#cc6584,#bc416e 62%,#da728e);
+  color:white; box-shadow:0 3px 8px #b7546d19;
+  font:700 clamp(21px,2.65vw,31px)/1.1 'Playfair Display',Georgia,serif; }
+.tf-cintillo svg { flex:none; }
+.tf-estados { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:0 0 19px 40px; }
+.tf-numero { padding:8px 22px; border-radius:999px; background:#f9dbe2; color:#6d2040; font:800 16px 'DM Sans',sans-serif; }
+.tf-separador { width:2px; height:30px; background:#e2ab88; }
+.tf-estado { display:inline-flex; align-items:center; gap:9px; padding:7px 18px; border-radius:999px; border:1px solid transparent;
+  font:800 14px 'DM Sans',sans-serif; }
+.tf-estado-simbolo { display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:#638e39; color:white; font-size:16px; }
+.tf-estado-confirmada { background:#dfebcb; color:#365926; }
+.tf-estado-pendiente { background:#ffecc4; color:#7b5318; }
+.tf-estado-pendiente .tf-estado-simbolo { background:#b5842a; }
+.tf-estado-en_proceso { background:#e7daf6; color:#624780; }
+.tf-estado-en_proceso .tf-estado-simbolo { background:#8456ad; }
+.tf-estado-completada { background:#dcead6; color:#28674d; }
+.tf-estado-cancelada, .tf-estado-no_asistio { background:#f7dce3; color:#8a3551; }
+.tf-estado-cancelada .tf-estado-simbolo, .tf-estado-no_asistio .tf-estado-simbolo { background:#bf5576; }
+.tf-estado-otro { background:#eee4e8; color:#6c3b54; }
+.tf-contenido { display:grid; grid-template-columns:minmax(0,1.18fr) minmax(280px,.87fr); gap:18px; align-items:start; }
+.tf-datos { margin:0; padding:0; display:grid; gap:0; border:2px solid #f2cbd5;
+  border-radius:22px; overflow:hidden; background:#fff6f5a3; }
+.tf-dato { min-height:63px; display:grid; grid-template-columns:minmax(0, 48%) minmax(0, 52%);
+  gap:0; align-items:center; padding:4px 9px; border-bottom:1px solid #f1ced4; }
+.tf-dato:last-child { border-bottom:none; }
+.tf-dato dt { display:flex; align-items:center; min-width:0; gap:10px; margin:0;
+  text-transform:uppercase; color:#993e61; font:800 12px/1.2 'DM Sans',sans-serif; }
+.tf-dato-icono { display:grid; place-items:center; flex:none; width:38px; height:40px;
+  border-radius:13px; background:#f9dfe5; color:#b84870; }
+.tf-dato-icono svg { width:25px; height:25px; }
+.tf-dato dd { margin:0; padding:0 0 0 14px; border-left:2px solid #dfa6b7; font:600 13.4px/1.26 'DM Sans',sans-serif;
+  color:#36272d; overflow-wrap:anywhere; }
+.tf-panel-qr { min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center;
+  border:2px solid #ecbaca; border-radius:26px; padding:14px 13px 16px;
+  background:#fff1f0c9; }
+.tf-flor-qr { color:#bc5377; display:flex; justify-content:center; align-items:center; height:33px;
+  margin-bottom:10px; width:100%; }
+.tf-flor-qr:before,.tf-flor-qr:after { content:''; width:50px; border-top:2px solid #cb9d4c; }
+.tf-flor-qr svg { width:41px; height:38px; margin:0 11px; }
+.tf-qr-recuadro { display:grid; place-items:center; background:white; width:100%; max-width:262px;
+  min-height:255px; border:3px solid #dea95b; padding:10px; border-radius:24px; }
+.tf-qr-recuadro svg { max-width:100%; height:auto; display:block; }
+.tf-qr-inactivo { color:#a23a60; font:700 12px 'DM Sans',sans-serif; }
+.tf-instruccion { display:flex; align-items:center; gap:11px; text-align:left; width:100%; margin-top:14px;
+  border-radius:17px; background:linear-gradient(105deg,#cb6782,#c15376); color:#fff; padding:10px 12px; min-height:73px; }
+.tf-instruccion svg { flex:none; }
+.tf-instruccion p { margin:0; font:600 11.2px/1.38 'DM Sans',sans-serif; }
+.tf-codigo-manual { width:100%; color:#893f5b; font-size:11px; margin-top:8px; }
+.tf-codigo-manual summary { cursor:pointer; }
+.tf-codigo-manual code { display:block; word-break:break-all; font-size:10px; margin:7px 0; }
+.tf-codigo-manual button { border:1px solid #e0adc2; border-radius:8px; color:#763a58; padding:7px 10px; background:#fff7f8; }
+.tf-punteado { border-top:2px dashed #e1a0b4; margin:30px 11px 13px; }
+.tf-despedida { display:flex; align-items:center; justify-content:center; gap:14px; white-space:nowrap;
+  color:#ac3d63; font:italic 600 clamp(26px,4vw,45px)/1.15 'Playfair Display',Georgia,serif;
+  margin:0 auto 6px; }
+.tf-despedida > span:not(.tf-rayita) { font-style:normal; color:#d4a058; }
+.tf-rayita { height:2px; width:52px; background:#d4a058; }
+.tf-uso { text-align:center; font:600 12px 'DM Sans',sans-serif; margin:6px 0; }
+.tf-borde-ondas { position:absolute; bottom:-2px; z-index:3; left:12%; width:76%; height:17px;
+  background:radial-gradient(circle at center 1px,var(--tf-exterior) 11px,transparent 12px) 0 0 / 41px 17px repeat-x;
+  pointer-events:none; }
+.tf-botones { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:24px; }
+.tf-botones > button,.tf-botones > a { cursor:pointer; text-decoration:none; font:800 13px 'DM Sans',sans-serif;
+  padding:12px 22px; border-radius:999px; border:1px solid var(--border,#ebd4df); color:inherit; background:transparent; }
+.tf-botones > button { border:0; background:#c74476; color:#fff; }
+@media (max-width:760px) {
+  .tf-ticket-interior { padding:22px 25px 52px; }
+  .tf-flores-arriba { width:180px; }.tf-mano-original { width:200px; top:32px; }
+  .tf-logo-centro { min-height:151px; }.tf-logo-centro strong { font-size:45px; }
+  .tf-cintillo { width:70%; padding:12px 18px; font-size:25px; }
+  .tf-contenido { grid-template-columns:1fr; }
+  .tf-panel-qr { max-width:360px; margin:0 auto; width:100%; }
+  .tf-dato { min-height:51px; }.tf-estados { margin-left:0; justify-content:center; }
+  .tf-flores-abajo-izq { width:124px; }.tf-flores-abajo-der { width:136px; }
+}
+@media (max-width:460px) {
+  .tf-contenedor { padding:17px 10px 55px; }.tf-header { padding:9px; }
+  .tf-ticket { border-radius:36px 36px 26px 26px; }.tf-ticket::before { inset:7px; border-radius:28px; }
+  .tf-ticket-interior { padding:18px 16px 58px; }
+  .tf-flores-arriba { width:115px; top:0; left:-10px; }
+  .tf-mano-original { width:134px; top:28px; right:-5px; }
+  .tf-logo-centro { min-height:118px; }.tf-flor-logo { width:32px; height:26px; }
+  .tf-logo-centro strong { font-size:31px; }.tf-logo-centro small { font-size:7px; gap:6px; letter-spacing:.14em; margin-top:8px; }
+  .tf-logo-centro small i { width:13px; }
+  .tf-cintillo { width:83%; font-size:20px; min-height:47px; gap:8px; padding:10px 14px; margin-bottom:19px; }
+  .tf-cintillo svg { width:21px; height:21px; }.tf-estados { gap:9px; }
+  .tf-numero,.tf-estado { font-size:12px; padding:7px 11px; }.tf-estado-simbolo { width:20px; height:20px; }
+  .tf-dato { grid-template-columns:minmax(0,49%) minmax(0,51%); padding:4px 6px; min-height:49px; }
+  .tf-dato dt { font-size:9px; gap:5px; }.tf-dato-icono { width:29px; height:31px; border-radius:9px; }
+  .tf-dato-icono svg { width:20px; height:20px; }.tf-dato dd { font-size:11px; padding-left:7px; }
+  .tf-flores-abajo-izq,.tf-flores-abajo-der { width:101px; }.tf-despedida { font-size:28px; gap:7px; }
+  .tf-rayita { width:20px; }
+}
+@media print {
+  @page { size:A4 portrait; margin:8mm; }
+  html,body { background:white !important; }
+  .tf-pagina { background:#fff !important; min-height:0; }
+  .tf-header,.tf-intro,.tf-botones { display:none !important; }
+  .tf-contenedor { padding:0; max-width:none; }
+  .tf-ticket { width:100%; max-width:190mm; margin:auto; box-shadow:none; break-inside:avoid; }
+  .tf-ticket-interior { padding:19px 27px 45px; }
+  .tf-logo-centro { min-height:133px; }.tf-flores-arriba { width:180px; }.tf-mano-original { width:195px; top:35px; }
+  .tf-cintillo { min-height:48px; padding:9px 15px; margin-bottom:15px; }
+  .tf-contenido { grid-template-columns:minmax(0,1.14fr) minmax(230px,.9fr); gap:13px; }
+  .tf-dato { min-height:48px; }.tf-panel-qr { padding:9px; }
+  .tf-qr-recuadro { min-height:220px; }.tf-qr-recuadro svg { width:205px; height:205px; }
+  .tf-punteado { margin:23px 0 10px; }.tf-flores-abajo-izq { width:135px; }.tf-flores-abajo-der { width:135px; }
+  .tf-codigo-manual { display:none; }
+  .tf-ticket,.tf-ticket * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
